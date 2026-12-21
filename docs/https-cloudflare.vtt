@@ -1,214 +1,226 @@
 WEBVTT
 
-00:00:00.880 --> 00:00:03.923
-Let’s set up iGEM Wiki Studio on your own server.
+00:00:00.377 --> 00:00:03.893
+Let’s set up iGEM Wiki Studio on your server.
 
-00:00:04.080 --> 00:00:09.661
-HTTPS protects the connection. Cloudflare Access decides who gets in.
+00:00:04.135 --> 00:00:07.215
+HTTPS protects your connection.
 
-00:00:10.920 --> 00:00:13.535
-Start with a domain managed by Cloudflare,
+00:00:07.337 --> 00:00:10.248
+Cloudflare Access handles sign-in.
 
-00:00:13.535 --> 00:00:16.395
+00:00:10.632 --> 00:00:12.767
+You’ll need a domain on Cloudflare
+
+00:00:12.767 --> 00:00:15.981
 and a Linux server with a public IP address.
 
-00:00:16.560 --> 00:00:18.771
-You’ll need Git, sudo and systemd.
+00:00:16.210 --> 00:00:18.912
+Check for Git, sudo and systemd.
 
-00:00:18.920 --> 00:00:23.691
-Allow incoming TCP port 443. Keep the Node port private.
+00:00:19.034 --> 00:00:21.922
+Open TCP port 443.
 
-00:00:24.920 --> 00:00:28.026
-Select your domain in Cloudflare. Under DNS,
+00:00:22.044 --> 00:00:24.009
+Keep the Node port private.
 
-00:00:28.026 --> 00:00:30.757
-open Records, then choose Add record.
+00:00:24.603 --> 00:00:28.673
+Open DNS records for your domain in Cloudflare.
 
-00:00:30.920 --> 00:00:33.647
-Choose type A. Name the record studio.
+00:00:28.804 --> 00:00:30.433
+Click Add record.
 
-00:00:33.647 --> 00:00:38.720
-Enter your server’s public IPv4 address, keep the proxy on, and save.
+00:00:30.760 --> 00:00:33.435
+Choose type A. Name it studio.
 
-00:00:38.880 --> 00:00:43.549
-Add another A record named media, using the same IP address.
+00:00:33.557 --> 00:00:36.648
+Enter your server’s public IP address.
 
-00:00:43.549 --> 00:00:47.171
-Switch the proxy off for DNS only, then save.
+00:00:36.770 --> 00:00:39.127
+Leave the proxy on and save.
 
-00:00:47.320 --> 00:00:50.542
-The media hostname exposes your server’s IP.
+00:00:39.285 --> 00:00:42.910
+For media, use the same record type and address.
 
-00:00:50.542 --> 00:00:55.568
+00:00:43.591 --> 00:00:47.216
+Turn off the proxy for DNS only, then save.
+
+00:00:47.639 --> 00:00:50.424
+This makes your server’s IP public.
+
+00:00:50.757 --> 00:00:56.048
 Studio checks signed transfers and authenticated MCP requests here.
 
-00:00:56.800 --> 00:00:59.892
-From the account dashboard, expand Zero Trust,
+00:00:56.545 --> 00:00:59.070
+From your account, open Zero Trust,
 
-00:00:59.892 --> 00:01:02.701
-then Access controls. Open Applications.
+00:00:59.070 --> 00:01:01.908
+then Access controls and Applications.
 
-00:01:02.880 --> 00:01:07.907
-Select Create new application. Choose Self-hosted and private, then Continue.
+00:01:02.370 --> 00:01:04.522
+Create a new application.
 
-00:01:08.080 --> 00:01:11.274
-Under Destinations, use the public hostname row.
+00:01:04.648 --> 00:01:08.005
+Choose Self-hosted and private, then Continue.
 
-00:01:11.274 --> 00:01:14.323
-If it’s missing, select Add public hostname.
+00:01:08.139 --> 00:01:11.455
+Under Destinations, look for Public hostnames.
 
-00:01:14.480 --> 00:01:17.887
-Enter studio, select your domain, and leave Path blank.
+00:01:11.597 --> 00:01:14.030
+If the row is missing, add one.
 
-00:01:17.887 --> 00:01:21.043
-Keep the media hostname outside this application.
+00:01:14.351 --> 00:01:18.221
+Enter studio, choose your domain and leave the path blank.
 
-00:01:22.280 --> 00:01:26.027
-Scroll to Access policies. Select Create new policy.
+00:01:18.456 --> 00:01:21.493
+Keep media outside this application.
 
-00:01:26.200 --> 00:01:29.384
-Under Include, open the selector and choose Emails.
+00:01:22.180 --> 00:01:25.663
+Under Access policies, choose Create new policy.
 
-00:01:29.384 --> 00:01:32.251
-Enter each teammate’s exact sign-in address.
+00:01:26.137 --> 00:01:29.060
+Under Include, choose Emails from the list.
 
-00:01:32.400 --> 00:01:35.010
-Emails ending in allows a whole domain.
+00:01:29.564 --> 00:01:32.103
+Add each teammate’s sign-in address.
 
-00:01:35.010 --> 00:01:38.877
-For team-only access, use just the individual addresses.
+00:01:32.428 --> 00:01:35.817
+“Emails ending in” allows the whole domain.
 
-00:01:39.040 --> 00:01:41.893
-Name the policy, keep the action set to Allow,
+00:01:35.952 --> 00:01:38.577
+For just your team, stick with Emails.
 
-00:01:41.893 --> 00:01:45.859
-and save the policy. Confirm it’s attached to the application.
+00:01:39.004 --> 00:01:42.321
+Name your policy and set the action to Allow.
 
-00:01:46.000 --> 00:01:49.203
-Under Authentication, check the identity providers.
+00:01:42.695 --> 00:01:45.755
+Save it and check that it’s attached to the app.
 
-00:01:49.203 --> 00:01:52.840
-Then scroll to Details, name the app, and select Create.
+00:01:46.054 --> 00:01:49.689
+Check your sign-in providers under Authentication.
 
-00:01:54.080 --> 00:01:57.797
-Open the saved application. In Additional settings,
+00:01:49.811 --> 00:01:52.894
+In Details, name the app and click Create.
 
-00:01:57.797 --> 00:02:02.072
-select AUD tag. Copy the entire Application Audience tag.
+00:01:53.735 --> 00:01:57.358
+Open your saved app and go to Additional settings.
 
-00:02:02.240 --> 00:02:07.280
-In Zero Trust, open Settings. Find Team domain and copy the full name,
+00:01:57.480 --> 00:02:01.472
+Select AUD tag and copy the full audience tag.
 
-00:02:07.280 --> 00:02:10.424
-including the cloudflareaccess.com ending.
+00:02:01.798 --> 00:02:04.850
+Next, open Settings in Zero Trust.
 
-00:02:10.600 --> 00:02:13.420
-The installer asks for the team domain first,
+00:02:04.972 --> 00:02:10.447
+Copy your entire team domain, including the cloudflareaccess.com ending.
 
-00:02:13.420 --> 00:02:15.733
-then the 64-character audience tag.
+00:02:10.569 --> 00:02:14.613
+You’ll enter the domain first, then the 64-character tag.
 
-00:02:16.960 --> 00:02:21.496
+00:02:16.615 --> 00:02:21.376
 Certbot needs a DNS token to issue and renew your certificate.
 
-00:02:21.640 --> 00:02:27.307
-In user settings, open API credentials, then API tokens. Choose Create token.
+00:02:21.498 --> 00:02:26.081
+In user settings, open API credentials, then tokens.
 
-00:02:27.480 --> 00:02:30.950
-Give it Zone, DNS, Edit permission for just your zone.
+00:02:26.203 --> 00:02:27.940
+Choose Create token.
 
-00:02:30.950 --> 00:02:32.869
-Review and create the token.
+00:02:28.062 --> 00:02:31.273
+Allow DNS edits for your zone only.
 
-00:02:33.040 --> 00:02:37.491
-Save the secret in a password manager. Cloudflare shows it only once.
+00:02:31.395 --> 00:02:33.246
+Review and create it.
 
-00:02:38.720 --> 00:02:42.403
-In a terminal on your server, run the three commands from the README.
+00:02:33.368 --> 00:02:37.142
+Save it in a password manager. You’ll only see it once.
 
-00:02:42.560 --> 00:02:47.416
-Clone the repository, enter its directory, and run the installer with sudo.
+00:02:38.576 --> 00:02:41.981
+On your server, run these commands from the README.
 
-00:02:49.880 --> 00:02:54.864
-Enter a certificate contact email, followed by the studio and media hostnames.
+00:02:42.495 --> 00:02:47.248
+Clone the repository, open its folder and run the installer with sudo.
 
-00:02:55.040 --> 00:02:58.915
-Use your own domain in both names. Leave off the workspace path.
+00:02:49.712 --> 00:02:54.279
+Enter your contact email, then the studio and media hostnames.
 
-00:02:59.080 --> 00:03:03.872
-Next, paste the team domain, then the full, 64-character audience tag.
+00:02:54.733 --> 00:02:58.355
+Use your own domain and leave off the workspace path.
 
-00:03:04.040 --> 00:03:08.853
-Paste the DNS token at the hidden prompt and press Enter. It stays invisible.
+00:02:58.954 --> 00:03:02.831
+Paste the team domain, followed by the full audience tag.
 
-00:03:10.080 --> 00:03:13.604
-The installer verifies domain ownership using DNS,
+00:03:03.652 --> 00:03:08.586
+Paste the DNS token and press Enter. It stays hidden as you type.
 
-00:03:13.604 --> 00:03:17.389
-configures Nginx, and schedules certificate renewal.
+00:03:09.920 --> 00:03:13.071
+The installer checks that you own the domain.
 
-00:03:17.560 --> 00:03:20.339
-When the certificate is ready, check the other sites
+00:03:13.422 --> 00:03:17.172
+It sets up Nginx and schedules certificate renewal.
 
-00:03:20.339 --> 00:03:23.077
-in your zone. These settings can affect them too.
+00:03:17.617 --> 00:03:19.542
+Before you change these settings,
 
-00:03:23.240 --> 00:03:26.885
-Under SSL and TLS, open Overview, then Configure.
+00:03:19.542 --> 00:03:21.972
+check which other sites share your zone.
 
-00:03:26.885 --> 00:03:31.765
-Choose Full strict to validate the server certificate, and save.
+00:03:22.746 --> 00:03:26.946
+In SSL/TLS, open Overview, then Configure.
 
-00:03:31.920 --> 00:03:36.204
-Under Edge Certificates, enable Always Use HTTPS.
+00:03:27.146 --> 00:03:31.568
+Choose Full Strict to verify your server’s certificate, then save.
 
-00:03:36.204 --> 00:03:41.832
-Check that opening the editor over HTTP redirects you to HTTPS.
+00:03:32.022 --> 00:03:36.397
+Under Edge Certificates, turn on Always Use HTTPS.
 
-00:03:43.080 --> 00:03:47.637
-Under Caching, open Cache Rules. Select Create rule and give it a name.
+00:03:37.118 --> 00:03:42.408
+Open the editor over HTTP. It should switch to HTTPS.
 
-00:03:47.800 --> 00:03:51.812
-Use a custom filter expression. Change the field to Hostname
+00:03:42.735 --> 00:03:45.369
+Under Caching, open Cache Rules.
 
-00:03:51.812 --> 00:03:55.877
-and the operator to equals. Enter only the editor hostname.
+00:03:45.491 --> 00:03:47.699
+Create a rule and name it.
 
-00:03:56.040 --> 00:03:58.721
-Under Cache eligibility, choose Bypass cache.
+00:03:47.821 --> 00:03:50.412
+Choose a custom filter expression.
 
-00:03:58.721 --> 00:04:01.344
-Review the hostname, then deploy the rule.
+00:03:50.534 --> 00:03:53.697
+Set the field to Hostname and choose equals.
 
-00:04:01.520 --> 00:04:04.528
-Bypassing the cache keeps the editor up to date.
+00:03:53.819 --> 00:03:56.364
+Enter just the editor hostname.
 
-00:04:04.528 --> 00:04:06.653
-Leave Cloudflare Access enabled.
+00:03:56.486 --> 00:04:00.668
+Choose Bypass cache, check the hostname and deploy the rule.
 
-00:04:07.880 --> 00:04:11.179
-Back in the terminal, test the Nginx configuration.
+00:04:01.255 --> 00:04:05.539
+This keeps the editor up to date. Leave Cloudflare Access on.
 
-00:04:11.320 --> 00:04:15.643
-Both the Studio service, named prion, and Nginx should be active.
+00:04:07.535 --> 00:04:11.384
+Back in the terminal, test your Nginx configuration.
 
-00:04:15.800 --> 00:04:20.336
-Run Certbot’s renewal dry run. Check that the simulation succeeds.
+00:04:11.506 --> 00:04:15.234
+Look for two active services, prion and Nginx.
 
-00:04:22.800 --> 00:04:27.203
-In a private window, open your studio hostname over HTTPS,
+00:04:15.724 --> 00:04:19.889
+Finally, run the renewal test and check that it succeeds.
 
-00:04:27.203 --> 00:04:29.448
-followed by slash workspace.
+00:04:22.759 --> 00:04:24.424
+Open a private window.
 
-00:04:29.600 --> 00:04:33.645
-Sign in with an allowed account. You should reach the Studio workspace.
+00:04:24.424 --> 00:04:28.680
+Visit your secure studio address and add slash workspace.
 
-00:04:33.800 --> 00:04:37.952
-In a separate private session, confirm an unlisted account is denied.
+00:04:29.353 --> 00:04:32.968
+Sign in with a team account. You should see the workspace.
 
-00:04:38.120 --> 00:04:40.516
-Back in the workspace, upload a test file.
+00:04:33.660 --> 00:04:38.017
+In a fresh private session, check that an unlisted account is blocked.
 
-00:04:40.516 --> 00:04:43.147
-For more checks, see the self-hosting guide.
+00:04:38.320 --> 00:04:41.101
+Back in Studio, upload a test file.
+
+00:04:41.343 --> 00:04:44.618
+You’ll find more checks in the self-hosting guide.
