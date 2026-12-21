@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2656" height="744" viewBox="0 0 664 186" role="img" aria-labelledby="title desc">
+  <title id="title">Edit the zone policy</title>
+  <desc id="desc">The pencil to the left of the delete icon opens the resource rule for DNS Write.</desc>
+  <g font-family="system-ui, Segoe UI, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="0" y="0" width="664" height="186" rx="0" fill="#fbfbfc" stroke="none" stroke-width="1"/>
+    <rect x="10" y="9" width="644" height="168" rx="12" fill="#ffffff" stroke="#dddee3" stroke-width="1"/>
+    <text x="28" y="29" dy="0.34em" font-size="15" font-weight="600" fill="#18191d" text-anchor="start">Policies</text>
+    <path transform="translate(100 29)" d="M6.7 0A6.7 6.7 0 1 1 -6.7 0A6.7 6.7 0 1 1 6.7 0 M0 -1V3 M0 -3.5V-3.4" stroke="#585c65" fill="none" stroke-width="1.24"/>
+    <rect x="26" y="49" width="612" height="116" rx="8" fill="#ffffff" stroke="#dddee3" stroke-width="1"/>
+    <path transform="translate(49 73)" d="M-7 -6H7V6H-7Z M-7 -2H7 M-5 -4H-4.9 M-2.8 -4H-2.7 M-.6 -4H-.5" stroke="#18191d" fill="none" stroke-width="1.24"/>
+    <text x="67" y="73" dy="0.34em" font-size="16" font-weight="600" fill="#18191d" text-anchor="start">Zone policy</text>
+    <text x="43" y="100" dy="0.34em" font-size="15" font-weight="500" fill="#18191d" text-anchor="start">Include</text>
+    <text x="43" y="138" dy="0.34em" font-size="15" font-weight="500" fill="#585c65" text-anchor="start">DNS Write</text>
+    <path transform="translate(577 74)" d="M-6.3 6.3L-5.8 2.7L3.1 -6.2Q4 -7 4.8 -6.2L6.2 -4.8Q7 -4 6.2 -3.1L-2.7 5.8Z M1 -4.1L4.1 -1" stroke="#18191d" fill="none" stroke-width="1.38"/>
+    <path transform="translate(613 74)" d="M-6.5 -4H6.5 M-2 -4V-6.5H2V-4 M-5 -4L-4.3 6H4.3L5 -4 M-1.6 -1V3.3 M1.6 -1V3.3" stroke="#c52026" fill="none" stroke-width="1.24"/>
+    <rect x="561" y="58" width="32" height="32" rx="7" stroke="#d14d22" fill="none" stroke-width="2.5"/>
+  </g>
+</svg>

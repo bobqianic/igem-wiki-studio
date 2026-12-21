@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2656" height="704" viewBox="0 0 664 176" role="img" aria-labelledby="title desc">
+  <title id="title">Select the parent zone</title>
+  <desc id="desc">Include and Specific zone are selected. Replace wikilab.test with the domain you manage.</desc>
+  <g font-family="system-ui, Segoe UI, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="0" y="0" width="664" height="176" rx="0" fill="#fbfbfc" stroke="none" stroke-width="1"/>
+    <rect x="10" y="9" width="644" height="158" rx="12" fill="#ffffff" stroke="#dddee3" stroke-width="1"/>
+    <text x="28" y="29" dy="0.34em" font-size="15" font-weight="600" fill="#18191d" text-anchor="start">Policies</text>
+    <path transform="translate(100 29)" d="M6.7 0A6.7 6.7 0 1 1 -6.7 0A6.7 6.7 0 1 1 6.7 0 M0 -1V3 M0 -3.5V-3.4" stroke="#585c65" fill="none" stroke-width="1.24"/>
+    <rect x="26" y="49" width="612" height="107" rx="9" fill="#f7f8fa" stroke="#dddee3" stroke-width="1"/>
+    <rect x="27" y="88" width="610" height="66" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+    <path d="M26 88H638" stroke="#dddee3" stroke-width="1" fill="none"/>
+    <path transform="translate(49 69)" d="M-7 -6H7V6H-7Z M-7 -2H7 M-5 -4H-4.9 M-2.8 -4H-2.7 M-.6 -4H-.5" stroke="#585c65" fill="none" stroke-width="1.24"/>
+    <text x="65" y="69" dy="0.34em" font-size="15" font-weight="500" fill="#585c65" text-anchor="start">Edit Zone policy</text>
+    <path transform="translate(579 69)" d="M-6.5 -4H6.5 M-2 -4V-6.5H2V-4 M-5 -4L-4.3 6H4.3L5 -4 M-1.6 -1V3.3 M1.6 -1V3.3" stroke="#c52026" fill="none" stroke-width="1.24"/>
+    <path transform="translate(612 69)" d="M-4.3 -4.3L4.3 4.3 M4.3 -4.3L-4.3 4.3" stroke="#18191d" fill="none" stroke-width="1.24"/>
+    <rect x="41" y="103" width="113" height="36" rx="7" fill="#ffffff" stroke="#d5d7de" stroke-width="1"/>
+    <text x="52" y="121" dy="0.34em" font-size="15" font-weight="500" fill="#18191d" text-anchor="start">Include</text>
+    <path transform="translate(138 121)" d="M-3 -2.7L0 -5.7L3 -2.7 M-3 2.7L0 5.7L3 2.7" stroke="#585c65" fill="none" stroke-width="1.24"/>
+    <rect x="162" y="103" width="217" height="36" rx="7" fill="#ffffff" stroke="#d5d7de" stroke-width="1"/>
+    <text x="173" y="121" dy="0.34em" font-size="15" font-weight="500" fill="#18191d" text-anchor="start">Specific zone</text>
+    <path transform="translate(363 121)" d="M-3 -2.7L0 -5.7L3 -2.7 M-3 2.7L0 5.7L3 2.7" stroke="#585c65" fill="none" stroke-width="1.24"/>
+    <rect x="388" y="103" width="234" height="36" rx="7" fill="#ffffff" stroke="#d5d7de" stroke-width="1"/>
+    <text x="399" y="121" dy="0.34em" font-size="15" font-weight="500" fill="#18191d" text-anchor="start">wikilab.test</text>
+    <path transform="translate(606 121)" d="M-3 -2.7L0 -5.7L3 -2.7 M-3 2.7L0 5.7L3 2.7" stroke="#585c65" fill="none" stroke-width="1.24"/>
+    <rect x="385" y="100" width="240" height="42" rx="7" stroke="#d14d22" fill="none" stroke-width="2.5"/>
+  </g>
+</svg>

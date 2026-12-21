@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2656" height="784" viewBox="0 0 664 196" role="img" aria-labelledby="title desc">
+  <title id="title">Choose Edit zone DNS</title>
+  <desc id="desc">Cloudflare token form. Studio certificate renewal is an example name. The Edit zone DNS row is highlighted.</desc>
+  <g font-family="system-ui, Segoe UI, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="0" y="0" width="664" height="196" rx="0" fill="#fbfbfc" stroke="none" stroke-width="1"/>
+    <rect x="10" y="9" width="644" height="51" rx="10" fill="#ffffff" stroke="#dddee3" stroke-width="1"/>
+    <text x="28" y="34" dy="0.34em" font-size="15" font-weight="600" fill="#18191d" text-anchor="start">Token name</text>
+    <path transform="translate(132 34)" d="M6.7 0A6.7 6.7 0 1 1 -6.7 0A6.7 6.7 0 1 1 6.7 0 M0 -1V3 M0 -3.5V-3.4" stroke="#585c65" fill="none" stroke-width="1.24"/>
+    <rect x="310" y="16" width="332" height="36" rx="7" fill="#ffffff" stroke="#d5d7de" stroke-width="1"/>
+    <text x="321" y="34" dy="0.34em" font-size="15" font-weight="500" fill="#18191d" text-anchor="start">Studio certificate renewal</text>
+    <rect x="10" y="68" width="644" height="120" rx="12" fill="#ffffff" stroke="#dddee3" stroke-width="1"/>
+    <text x="27" y="88" dy="0.34em" font-size="15" font-weight="600" fill="#18191d" text-anchor="start">Policies</text>
+    <path transform="translate(96 88)" d="M6.7 0A6.7 6.7 0 1 1 -6.7 0A6.7 6.7 0 1 1 6.7 0 M0 -1V3 M0 -3.5V-3.4" stroke="#585c65" fill="none" stroke-width="1.24"/>
+    <rect x="24" y="107" width="616" height="80" rx="8" fill="#ffffff" stroke="#dddee3" stroke-width="1"/>
+    <path transform="translate(44 127)" d="M-5 5Q-6 -4 4 -7Q8 -8 6 -3L3 -1H5Q3 4 -4 4 M-7 7L0 0" stroke="#585c65" fill="none" stroke-width="1.24"/>
+    <text x="63" y="127" dy="0.34em" font-size="15" font-weight="500" fill="#18191d" text-anchor="start">Start from scratch</text>
+    <rect x="555" y="116" width="70" height="22" rx="11" fill="#101114" stroke="none" stroke-width="1"/>
+    <text x="590" y="127" dy="0.34em" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">Custom</text>
+    <path d="M24 147h616" stroke="#e5e6e9" stroke-width="1" fill="none"/>
+    <path transform="translate(44 167)" d="M6.5 0A6.5 6.5 0 1 1 -6.5 0A6.5 6.5 0 1 1 6.5 0 M-6.5 0H6.5 M0 -6.5C-5 -3 -5 3 0 6.5C5 3 5 -3 0 -6.5" stroke="#585c65" fill="none" stroke-width="1.24"/>
+    <text x="63" y="167" dy="0.34em" font-size="15" font-weight="500" fill="#18191d" text-anchor="start">Edit zone DNS</text>
+    <text x="623" y="167" dy="0.34em" font-size="14" font-weight="500" fill="#585c65" text-anchor="end">1 permission</text>
+    <rect x="23" y="147" width="618" height="41" rx="7" stroke="#d14d22" fill="none" stroke-width="2.5"/>
+  </g>
+</svg>
