@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.880 --> 00:00:03.923
+Let’s set up iGEM Wiki Studio on your own server.
+
+00:00:04.080 --> 00:00:09.661
+HTTPS protects the connection. Cloudflare Access decides who gets in.
+
+00:00:10.920 --> 00:00:13.535
+Start with a domain managed by Cloudflare,
+
+00:00:13.535 --> 00:00:16.395
+and a Linux server with a public IP address.
+
+00:00:16.560 --> 00:00:18.771
+You’ll need Git, sudo and systemd.
+
+00:00:18.920 --> 00:00:23.691
+Allow incoming TCP port 443. Keep the Node port private.
+
+00:00:24.920 --> 00:00:29.307
+In Cloudflare, select your domain. Open DNS, then Records.
+
+00:00:29.480 --> 00:00:32.207
+Choose type A. Name the record studio.
+
+00:00:32.207 --> 00:00:37.280
+Enter your server’s public IPv4 address, keep the proxy on, and save.
+
+00:00:37.440 --> 00:00:40.803
+Add a second record of the same type, named media,
+
+00:00:40.803 --> 00:00:44.152
+with the same address. Choose DNS only and save.
+
+00:00:44.320 --> 00:00:49.048
+This host handles signed transfers and authenticated MCP requests.
+
+00:00:50.280 --> 00:00:53.984
+In Zero Trust, open Access controls, then Applications.
+
+00:00:54.160 --> 00:00:56.976
+Create a new application. Choose Self-hosted
+
+00:00:56.976 --> 00:00:59.528
+and private, then Add public hostname.
+
+00:00:59.680 --> 00:01:02.345
+Select your domain and the studio subdomain.
+
+00:01:02.345 --> 00:01:05.432
+Leave the path empty to protect the whole editor.
+
+00:01:05.600 --> 00:01:08.813
+Keep the media hostname outside this application.
+
+00:01:10.040 --> 00:01:13.061
+Under Access policies, create an Allow policy.
+
+00:01:13.240 --> 00:01:17.861
+Choose Include, then Emails, and add each teammate’s exact sign-in address.
+
+00:01:18.040 --> 00:01:21.200
+Skip Everyone and Bypass rules. Attach the policy,
+
+00:01:21.200 --> 00:01:24.859
+choose your identity provider, and save the application.
+
+00:01:26.080 --> 00:01:28.586
+In the saved app’s Additional settings,
+
+00:01:28.586 --> 00:01:31.725
+copy the Application Audience tag, labeled AUD.
+
+00:01:31.880 --> 00:01:35.069
+In Zero Trust settings, copy your team domain,
+
+00:01:35.069 --> 00:01:38.101
+including the cloudflareaccess.com ending.
+
+00:01:38.280 --> 00:01:40.683
+Keep both values handy for the installer.
+
+00:01:41.920 --> 00:01:46.456
+Certbot needs a DNS token to issue and renew your certificate.
+
+00:01:46.600 --> 00:01:52.267
+In user settings, open API credentials, then API tokens. Choose Create token.
+
+00:01:52.440 --> 00:01:55.910
+Give it Zone, DNS, Edit permission for just your zone.
+
+00:01:55.910 --> 00:01:57.829
+Review and create the token.
+
+00:01:58.000 --> 00:02:02.451
+Save the secret in a password manager. Cloudflare shows it only once.
+
+00:02:03.680 --> 00:02:07.363
+In a terminal on your server, run the three commands from the README.
+
+00:02:07.520 --> 00:02:12.376
+Clone the repository, enter its directory, and run the installer with sudo.
+
+00:02:14.840 --> 00:02:19.824
+Enter a certificate contact email, followed by the studio and media hostnames.
+
+00:02:20.000 --> 00:02:23.875
+Use your own domain in both names. Leave off the workspace path.
+
+00:02:24.040 --> 00:02:28.832
+Next, paste the team domain, then the full, 64-character audience tag.
+
+00:02:29.000 --> 00:02:33.813
+Paste the DNS token at the hidden prompt and press Enter. It stays invisible.
+
+00:02:35.040 --> 00:02:38.564
+The installer verifies domain ownership using DNS,
+
+00:02:38.564 --> 00:02:42.349
+configures Nginx, and schedules certificate renewal.
+
+00:02:42.520 --> 00:02:47.504
+Once the certificate is ready, open SSL and TLS in Cloudflare.
+
+00:02:47.680 --> 00:02:51.384
+Under Overview, choose Configure, select Full strict, and save.
+
+00:02:51.560 --> 00:02:54.922
+Under Edge Certificates, turn on Always Use HTTPS.
+
+00:02:54.922 --> 00:02:59.211
+Check other sites in the zone before changing shared settings.
+
+00:03:00.440 --> 00:03:02.496
+Under Caching, open Cache Rules.
+
+00:03:02.496 --> 00:03:05.957
+Create a rule that matches only the studio hostname.
+
+00:03:06.120 --> 00:03:09.632
+Set cache eligibility to Bypass cache, then deploy.
+
+00:03:09.800 --> 00:03:13.035
+This stops caching. Keep the Access policy in place.
+
+00:03:14.280 --> 00:03:17.579
+Back in the terminal, test the Nginx configuration.
+
+00:03:17.720 --> 00:03:22.043
+Both the Studio service, named prion, and Nginx should be active.
+
+00:03:22.200 --> 00:03:26.736
+Run Certbot’s renewal dry run. Check that the simulation succeeds.
+
+00:03:29.200 --> 00:03:33.603
+In a private window, open your studio hostname over HTTPS,
+
+00:03:33.603 --> 00:03:35.848
+followed by slash workspace.
+
+00:03:36.000 --> 00:03:40.045
+Sign in with an allowed account. You should reach the Studio workspace.
+
+00:03:40.200 --> 00:03:43.373
+In a fresh private session, confirm an unlisted
+
+00:03:43.373 --> 00:03:46.464
+account is denied. Then test a media upload.
+
+00:03:46.640 --> 00:03:49.875
+The written guide has the commands and troubleshooting steps.
