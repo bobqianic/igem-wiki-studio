@@ -4,13 +4,13 @@ Build a team website on a shared canvas. Start with a blank project or the edita
 
 ## Set up HTTPS and Cloudflare Zero Trust Access
 
-[![Watch the 4-minute, 45-second Cloudflare dashboard walkthrough](docs/https-cloudflare.png)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@799ef35e36f80ec3bdeb26b52a08e79b2bf24bf3/docs/https-cloudflare.mp4)
+[![Watch the Cloudflare dashboard walkthrough in 4K (4 minutes, 45 seconds)](docs/https-cloudflare.png)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@dd97b0259bf1e8eeb6d3ebec20e84cec403357bd/docs/https-cloudflare.mp4)
 
-[**Watch the video**](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@799ef35e36f80ec3bdeb26b52a08e79b2bf24bf3/docs/https-cloudflare.mp4) · [Download MP4](https://github.com/bobqianic/igem-wiki-studio/raw/refs/heads/main/docs/https-cloudflare.mp4) · [Transcript and commands](docs/https-cloudflare.md) · [English captions](https://raw.githubusercontent.com/bobqianic/igem-wiki-studio/main/docs/https-cloudflare.vtt)
+[**Watch the video**](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@dd97b0259bf1e8eeb6d3ebec20e84cec403357bd/docs/https-cloudflare.mp4) · [Download MP4](https://github.com/bobqianic/igem-wiki-studio/raw/refs/heads/main/docs/https-cloudflare.mp4) · [Transcript and commands](docs/https-cloudflare.md) · [English captions](https://raw.githubusercontent.com/bobqianic/igem-wiki-studio/main/docs/https-cloudflare.vtt)
 
-Follow along in the Cloudflare dashboard to set up DNS, restrict access to your team and verify HTTPS. The video uses example hostnames, IP addresses and emails.
+Follow along in the Cloudflare dashboard to set up DNS, restrict access to your team and verify HTTPS. The 4K video shows each control up close and uses example hostnames, IP addresses and emails.
 
-Jump to [DNS (0:24)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@799ef35e36f80ec3bdeb26b52a08e79b2bf24bf3/docs/https-cloudflare.mp4#t=24.4), [Zero Trust (0:56)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@799ef35e36f80ec3bdeb26b52a08e79b2bf24bf3/docs/https-cloudflare.mp4#t=56.28), [team permissions (1:22)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@799ef35e36f80ec3bdeb26b52a08e79b2bf24bf3/docs/https-cloudflare.mp4#t=81.76) or [HTTPS (3:10)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@799ef35e36f80ec3bdeb26b52a08e79b2bf24bf3/docs/https-cloudflare.mp4#t=189.56).
+Jump to [DNS (0:24)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@dd97b0259bf1e8eeb6d3ebec20e84cec403357bd/docs/https-cloudflare.mp4#t=24.4), [Zero Trust (0:56)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@dd97b0259bf1e8eeb6d3ebec20e84cec403357bd/docs/https-cloudflare.mp4#t=56.28), [team permissions (1:22)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@dd97b0259bf1e8eeb6d3ebec20e84cec403357bd/docs/https-cloudflare.mp4#t=81.76) or [HTTPS (3:10)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@dd97b0259bf1e8eeb6d3ebec20e84cec403357bd/docs/https-cloudflare.mp4#t=189.56).
 
 ## Run on Linux
 
