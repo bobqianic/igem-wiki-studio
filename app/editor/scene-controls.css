@@ -1,0 +1,288 @@
+.scene-settings,
+.scene-settings details[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.scene-settings small {
+  line-height: 1.5;
+  color: var(--studio-muted);
+}
+.scene-settings small[role='alert'] {
+  color: var(--studio-danger);
+}
+.scene-settings summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 7px 0;
+}
+.scene-settings label:not(.scene-field) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.scene-field {
+  display: grid;
+  grid-template-columns: minmax(74px, 1fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.scene-field input,
+.scene-settings textarea {
+  min-width: 0;
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  color: var(--studio-ink);
+  padding: 7px;
+}
+.scene-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.scene-grid .scene-field {
+  grid-template-columns: minmax(0, 1fr);
+}
+.scene-actions,
+.scene-paint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.scene-paint .scene-field {
+  flex: 1;
+}
+.scene-settings button:not([role='switch']) {
+  border-radius: 9px;
+  padding: 8px 11px;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  color: var(--studio-ink);
+}
+.scene-settings button[aria-pressed='true'] {
+  color: var(--studio-accent-hover);
+  background: var(--studio-accent-tint);
+  border-color: var(--studio-focus);
+}
+.vector-drawing {
+  height: 172px;
+  border-radius: 12px;
+  background: var(--studio-inset);
+  overflow: hidden;
+  padding: 10px;
+}
+.vector-drawing svg {
+  max-height: 100%;
+}
+.scene-settings .scene-devices,
+.scene-settings .scene-playhead,
+.scene-settings .scene-timepoints,
+.scene-settings .scene-key-title,
+.scene-settings .scene-presets {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.scene-settings .scene-devices {
+  padding: 3px;
+  background: var(--studio-inset);
+  border-radius: 10px;
+  gap: 1px;
+}
+.scene-settings .scene-devices button,
+.scene-settings .scene-presets button,
+.scene-settings .scene-timepoints button,
+.scene-settings .scene-playhead button,
+.scene-settings .scene-key-title button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-weight: 550;
+  font-size: 12px;
+  min-width: 0;
+  min-height: 31px;
+  cursor: pointer;
+  padding: 6px 8px;
+}
+.scene-settings .scene-devices button {
+  flex: 1;
+  padding-inline: 3px;
+  border: 0;
+  background: transparent;
+  color: var(--studio-muted);
+  border-radius: 8px;
+}
+.scene-settings .scene-devices button[aria-pressed='true'] {
+  background: var(--studio-surface);
+  color: var(--studio-accent);
+  box-shadow: 0 1px 3px #102d5525;
+}
+.scene-settings .scene-playhead input[type='range'] {
+  min-width: 0;
+  flex: 1;
+  accent-color: var(--studio-accent);
+  cursor: pointer;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  min-height: 22px;
+  margin: 0 6px;
+}
+.scene-settings .scene-playhead output {
+  min-width: 38px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+.scene-settings .scene-key-title {
+  justify-content: space-between;
+}
+.scene-settings .scene-key-title button {
+  color: var(--studio-accent);
+  border: 0;
+  background: transparent;
+}
+.scene-settings .scene-presets,
+.scene-settings .scene-timepoints {
+  flex-wrap: wrap;
+}
+.scene-settings .scene-presets button {
+  flex: 1 0 27%;
+  flex-direction: column;
+  padding: 12px 4px;
+}
+.scene-settings .scene-presets svg {
+  color: var(--studio-accent);
+}
+.scene-settings .scene-preview {
+  height: 120px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--studio-canvas);
+  border-radius: 12px;
+  background: radial-gradient(var(--studio-border) 0.8px, transparent 0.8px) 0 0/11px 11px
+    var(--studio-inset);
+  overflow: hidden;
+}
+.scene-settings .scene-preview > div {
+  width: 70px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+}
+.scene-settings .scene-preview img {
+  width: 70px;
+  height: 60px;
+  object-fit: contain;
+}
+.scene-settings .scene-preview span {
+  background: var(--studio-fill);
+  color: var(--studio-on-fill);
+  padding: 7px 10px;
+  border-radius: 8px;
+  max-width: 100px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.scene-settings .scene-section,
+.scene-settings fieldset.scene-box {
+  border: 0;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.scene-settings .scene-section {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--studio-canvas);
+}
+.scene-settings .scene-box:disabled {
+  opacity: 0.55;
+}
+.scene-settings .scene-pins {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 15px;
+  align-items: center;
+}
+.scene-settings .scene-pins > [role='group'] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: var(--studio-inset);
+  border-radius: 10px;
+  border: 1px solid var(--studio-canvas);
+}
+.scene-settings .scene-pins > [role='group'] button {
+  min-height: 32px;
+  padding: 6px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: start;
+  cursor: pointer;
+}
+.scene-settings .scene-pins > [role='group'] button:nth-child(even) {
+  justify-content: end;
+}
+.scene-settings .scene-pins > [role='group'] button:nth-child(n + 3) {
+  align-items: flex-end;
+}
+.scene-settings .scene-pins i {
+  height: 8px;
+  width: 8px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.scene-settings .scene-pins button[aria-pressed='true'] {
+  background: var(--studio-fill);
+  color: var(--studio-on-fill);
+}
+.scene-settings .scene-pins > div + div {
+  display: grid;
+  gap: 5px;
+}
+.scene-settings .scene-paint input[type='color'] {
+  padding: 3px;
+  border-radius: 9px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--studio-border);
+  background: white;
+}
+.scene-settings .scene-actions button {
+  font-size: 12px;
+  flex: 1;
+  cursor: pointer;
+}
+.scene-settings .scene-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.scene-settings .scene-timepoints button[aria-pressed='true'] {
+  color: var(--studio-accent);
+  background: var(--studio-accent-tint);
+  border-color: var(--studio-accent-border);
+}
+@container inspector (max-width:315px) {
+  .scene-settings .scene-devices button svg {
+    display: none;
+  }
+  .scene-settings .scene-pins {
+    grid-template-columns: 73px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .scene-settings .scene-pins .scene-field {
+    grid-template-columns: 1fr 1fr;
+  }
+  .scene-settings .scene-actions button {
+    min-width: 85px;
+  }
+}

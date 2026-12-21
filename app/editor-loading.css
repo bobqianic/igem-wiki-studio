@@ -1,0 +1,193 @@
+.editor-loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 24px;
+  /* This sheet is also served before Studio's main styles load. */
+  background: var(--studio-inset, #f6f9fc);
+  color: var(--studio-ink, #122139);
+  font-family: Arial, Helvetica, sans-serif;
+  color-scheme: light;
+  text-align: center;
+}
+.editor-loading-screen *,
+.editor-loading-screen *::before,
+.editor-loading-screen *::after {
+  box-sizing: border-box;
+}
+.editor-loading-content {
+  width: min(100%, 360px);
+  margin: auto;
+}
+.editor-loading-brand {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.editor-loading-brand span {
+  display: inline-block;
+  margin-left: 10px;
+  padding-left: 12px;
+  border-left: 1px solid var(--studio-border, #dce5ef);
+  color: var(--studio-accent, #075de1);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  vertical-align: middle;
+}
+.editor-loading-molecule {
+  position: relative;
+  height: 230px;
+  margin: 24px auto 6px;
+  width: 280px;
+  max-width: 100%;
+}
+.editor-loading-frame {
+  position: absolute;
+  inset: 22px 17px 24px;
+  border: 1px solid var(--studio-border, #dce5ef);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle, #cee2fa 1px, transparent 1px) center / 16px 16px,
+    white;
+  box-shadow: 0 10px 30px #102d5510;
+  transform: rotate(-6deg);
+}
+.editor-loading-fibre {
+  position: absolute;
+  inset: 64px 43px 58px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  align-items: center;
+  justify-items: center;
+  transform: rotate(-24deg);
+}
+.editor-loading-fibre i {
+  position: relative;
+  width: 25px;
+  height: 29px;
+  border: 1px solid var(--studio-focus, #0871f6);
+  border-radius: 9px;
+  background: #338bff;
+  box-shadow: inset 0 0 0 4px #ffffff50;
+  --flight: -28px;
+  animation: editor-unit-assemble 3.6s cubic-bezier(0.22, 0.68, 0.28, 1)
+    infinite both;
+}
+.editor-loading-fibre i::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 1px;
+  right: -9px;
+  top: 13px;
+  background: #80bbf3;
+}
+.editor-loading-fibre i:nth-child(6n)::after {
+  display: none;
+}
+.editor-loading-fibre i:nth-child(n + 7) {
+  --flight: 28px;
+  border-color: #009e8c;
+  background: #21c6ab;
+}
+.editor-loading-fibre i:nth-child(3n + 2) {
+  animation-delay: -0.18s;
+}
+.editor-loading-fibre i:nth-child(3n) {
+  animation-delay: -0.36s;
+}
+.editor-loading-fibre i:nth-child(4),
+.editor-loading-fibre i:nth-child(9) {
+  border-color: #fa9d11;
+  background: #ffba36;
+}
+.editor-loading-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  color: var(--studio-muted, #52657d);
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.editor-loading-screen h1 {
+  margin: 26px 0 10px;
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+  color: var(--studio-ink, #122139);
+}
+.editor-loading-screen p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--studio-muted, #52657d);
+}
+.editor-loading-pulse {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 22px;
+}
+.editor-loading-pulse i {
+  width: 4px;
+  height: 4px;
+  background: var(--studio-accent, #075de1);
+  border-radius: 50%;
+  animation: editor-loading-dot 1.5s ease-in-out infinite;
+}
+.editor-loading-pulse i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.editor-loading-pulse i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes editor-unit-assemble {
+  0%,
+  100% {
+    transform: translateY(var(--flight)) rotate(-28deg) scale(0.72);
+    opacity: 0.25;
+  }
+  32%,
+  72% {
+    transform: translateY(0) rotate(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes editor-loading-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editor-loading-fibre i,
+  .editor-loading-pulse i {
+    animation: none;
+  }
+}
+@media (max-height: 480px) {
+  .editor-loading-molecule {
+    height: 170px;
+    margin-top: 12px;
+  }
+  .editor-loading-fibre {
+    inset-block: 45px;
+  }
+  .editor-loading-screen h1 {
+    margin-top: 18px;
+  }
+}

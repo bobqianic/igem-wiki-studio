@@ -1,0 +1,334 @@
+.template-workspace-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e4e7ed;
+  font:
+    12px Arial,
+    sans-serif;
+  color: #6c768a;
+}
+.template-workspace-bar span {
+  margin-right: auto;
+}
+.template-workspace-bar button {
+  border: 1px solid #dfe4ec;
+  padding: 7px 11px;
+  border-radius: 6px;
+}
+.studio button.studio-all-projects {
+  border: 0;
+  border-bottom: 1px solid #e7eaf0;
+  border-radius: 0;
+  justify-content: flex-start;
+  padding: 13px;
+  color: #6e7a8e;
+  font-size: 11px;
+}
+[data-template-theme] {
+  isolation: isolate;
+  background: var(--paper, #fff);
+  color: var(--ink, #20232a);
+  font:
+    16px/1.65 Arial,
+    sans-serif;
+}
+[data-template-theme] .template-section-content {
+  display: contents;
+}
+[data-template-theme] .page-canvas {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+[data-template-theme] .canvas-template {
+  min-width: 0;
+}
+[data-template-theme] .editable:not(.field-editor) {
+  cursor: text;
+}
+.template-empty-canvas button {
+  padding:12px 22px;
+  border:1px dashed var(--studio-focus, #0871f6);
+  color:var(--studio-accent-hover, #0348b4);
+  cursor:pointer;
+  background:white;
+  border-radius:12px;
+  font:600 15px system-ui,sans-serif;
+}
+.template-empty-canvas {
+  padding: 130px 25px;
+  text-align: center;
+  color: #9aa4b5;
+  font:
+    14px Arial,
+    sans-serif;
+}
+
+[data-template-theme] .template-section-content [data-field-id] {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  white-space: inherit;
+}
+[data-template-theme] .template-section-content [data-field-id].editable:hover {
+  background: #3478f615;
+  outline: 1px solid #3478f640;
+  outline-offset: 2px;
+}
+[data-template-theme] .template-section-content .field-editor {
+  font:
+    14px/1.5 Arial,
+    sans-serif;
+  color: #273348;
+}
+
+[data-template-theme] .page-canvas[data-width='reading'] {
+  max-width: 850px;
+  margin-inline: auto;
+}
+[data-template-theme] .page-canvas[data-sidebar='false'] .wiki-sidebar {
+  display: none;
+}
+[data-template-theme] .page-canvas[data-sidebar='false'] .wiki-content {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Notebook section rail. Kept outside imported template selectors. */
+[data-template-theme='regelerate'] main :is(h1, h2, h3, [data-section-index]) {
+  scroll-margin-top: 110px;
+}
+.notebook-section-nav {
+  position: fixed;
+  z-index: 45;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  max-height: 70vh;
+  width: 48px;
+  padding: 10px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  contain: layout paint style;
+  isolation: isolate;
+}
+.notebook-section-nav[hidden],
+.notebook-section-tip[hidden] {
+  display: none;
+}
+.notebook-section-tick {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 48px;
+  min-height: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  padding: 0 4px;
+  outline-offset: -1px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.notebook-section-tick span {
+  display: block;
+  width: 8px;
+  height: 2px;
+  flex: none;
+  background: currentColor;
+  opacity: 0.24;
+  transform-origin: right center;
+  transform: scaleX(1);
+  will-change: transform, opacity;
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 120ms ease;
+}
+.notebook-section-tick:is(:hover, :focus-visible) span {
+  opacity: 0.55;
+}
+.notebook-section-tick:focus-visible {
+  outline: 1px solid currentColor;
+  border-radius: 3px;
+}
+.notebook-section-nav:not(:has([data-proximity]))
+  .notebook-section-tick[aria-current='location']
+  span {
+  transform: scaleX(3);
+  opacity: 0.95;
+}
+/* A small wave follows hover/focus; only the current section stays extended at rest. */
+.notebook-section-tick[data-proximity='3'] span {
+  transform: scaleX(1.75);
+}
+.notebook-section-tick[data-proximity='2'] span {
+  transform: scaleX(2.75);
+}
+.notebook-section-tick[data-proximity='1'] span {
+  transform: scaleX(3.75);
+}
+.notebook-section-tick[data-proximity='0'] span {
+  transform: scaleX(5);
+  opacity: 0.8;
+}
+.notebook-section-tip {
+  position: fixed;
+  top: 0;
+  right: 64px;
+  width: min(290px, calc(100vw - 80px));
+  padding: 16px 18px;
+  border: 1px solid #e1e4e2;
+  border-radius: 14px;
+  background: var(--section-paper, #f7f5ee);
+  color: #263d38;
+  box-shadow: 0 8px 30px #22352d1c;
+  pointer-events: none;
+  contain: layout paint style;
+  opacity: 0;
+  visibility: hidden;
+  /* Position independently so first appearance never flies down from the top. */
+  translate: 0 var(--section-tip-y, 0px);
+  transform: translate3d(6px, 0, 0);
+  will-change: transform, opacity;
+  transition:
+    opacity 120ms ease,
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 120ms;
+  font:
+    13px/1.55 Arial,
+    sans-serif;
+}
+.notebook-section-tip[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+}
+.notebook-section-tip strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+.notebook-section-tip span {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #7a837f;
+}
+.studio-loading {
+  padding: 40px;
+  background: #f5f6f9;
+  color: #526078;
+}
+@media (max-width: 650px) {
+  .notebook-section-nav {
+    right: 3px;
+    width: 44px;
+  }
+  .notebook-section-tick {
+    width: 44px;
+  }
+  .notebook-section-tip {
+    right: 52px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notebook-section-tick span,
+  .notebook-section-tip {
+    transition: none;
+    will-change: auto;
+  }
+}
+
+.notebook-section-nav {
+  gap: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.notebook-section-tip {
+  z-index: 46;
+}
+
+/* Team-created pages: sidebar + content column like template content pages.
+   The page's sections are children of the custom-content layer. */
+[data-template-theme] [data-layer-id='custom-content'] {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  column-gap: 65px;
+  align-items: start;
+}
+[data-template-theme='swiss'] [data-layer-id='custom-content'] {
+  grid-template-columns: 220px minmax(0, 1fr);
+  column-gap: 70px;
+  padding-top: 45px;
+}
+[data-template-theme]
+  [data-layer-id='custom-content']
+  > .template-section-content,
+[data-template-theme] [data-layer-id='custom-content'] .wiki-content {
+  display: contents;
+}
+[data-template-theme] [data-layer-id='custom-content'] > .canvas-children {
+  grid-column: 2;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  [data-template-theme] [data-layer-id='custom-content'] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 30px;
+  }
+  [data-template-theme] [data-layer-id='custom-content'] > .canvas-children {
+    grid-column: 1;
+  }
+}
+[data-mobile-preview] [data-layer-id='custom-content'] {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 30px;
+}
+[data-mobile-preview] [data-layer-id='custom-content'] > .canvas-children {
+  grid-column: 1;
+}
+
+[data-template-theme='notebook-purple']
+  main
+  :is(h1, h2, h3, [data-section-index]) {
+  scroll-margin-top: 110px;
+}
+.notebook-section-nav[data-theme='notebook-purple'],
+.notebook-section-tip[data-theme='notebook-purple'] {
+  color: #654477;
+  --section-paper: #faf8f5;
+}
+.notebook-section-tip[data-theme='notebook-purple'] {
+  border-color: #dfd3e7;
+  box-shadow: 0 8px 30px #4b275818;
+}
+
+[data-template-theme='notebook-white']
+  main
+  :is(h1, h2, h3, [data-section-index]) {
+  scroll-margin-top: 110px;
+}
+.notebook-section-nav[data-theme='notebook-white'],
+.notebook-section-tip[data-theme='notebook-white'] {
+  color: #454545;
+  --section-paper: #ffffff;
+}
+.notebook-section-tip[data-theme='notebook-white'] {
+  border-color: #e2e2e2;
+  box-shadow: 0 8px 30px #0000000d;
+}

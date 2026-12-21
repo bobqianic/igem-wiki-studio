@@ -1,0 +1,128 @@
+.visual-check,
+.visual-toggle {
+  position: fixed !important;
+  inset: auto 14px 14px auto !important;
+  z-index: 2147483646 !important;
+  box-sizing: border-box;
+  max-width: calc(100vw - 28px);
+  background: var(--studio-surface) !important;
+  border: 1px solid var(--studio-border) !important;
+  box-shadow: 0 10px 32px #102d5525;
+  font: 14px/1.45 system-ui !important;
+  border-radius: 16px !important;
+  padding: 14px !important;
+  color: var(--studio-ink) !important;
+}
+.visual-toggle {
+  cursor: pointer;
+  padding: 9px 14px !important;
+}
+.visual-check {
+  width: 350px;
+  max-height: calc(100svh - 32px);
+  overflow: auto;
+  text-align: left;
+}
+.visual-check > div:first-child,
+.visual-pair {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.visual-check :is(button, summary, input, select) {
+  cursor: pointer;
+  background: var(--studio-inset);
+  color: inherit;
+  box-sizing: border-box;
+  font: inherit;
+  border-radius: 9px;
+  padding: 8px;
+  border: 1px solid var(--studio-border);
+  max-width: 100%;
+  margin: 3px 0;
+}
+.visual-check p {
+  font: inherit;
+  margin: 5px 0;
+}
+.visual-check input,
+.visual-check select,
+.visual-check canvas {
+  width: 100%;
+}
+.visual-check .visual-filter {
+  display: flex;
+  background: var(--studio-inset);
+  padding: 3px;
+  border-radius: 11px;
+  margin-block: 12px 6px;
+}
+.visual-check .visual-filter button {
+  flex: 1;
+  font: 500 13px/1.4 system-ui;
+  margin: 0;
+  background: transparent;
+  border-color: transparent;
+}
+.visual-check .visual-filter button[aria-pressed='true'] {
+  background: var(--studio-surface);
+  color: var(--studio-accent);
+  box-shadow: 0 1px 3px #102d5520;
+}
+.visual-check input[type='search'] {
+  cursor: text;
+  background: var(--studio-surface);
+}
+.visual-check .visual-rows > small {
+  text-align: center;
+  padding: 10px;
+}
+.visual-check .visual-rows {
+  max-height: 32svh;
+  overflow: auto;
+  margin: 6px 0;
+}
+.visual-check .visual-rows button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: var(--studio-surface);
+}
+.visual-check :is(summary, button):hover {
+  background: var(--studio-accent-tint);
+  color: var(--studio-accent);
+}
+.visual-check small {
+  font: 12px/1.5 system-ui;
+  display: block;
+  color: var(--studio-muted);
+}
+.visual-photo {
+  width: 48%;
+  text-align: center;
+}
+.visual-photo input[type='file'] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.visual-photo label {
+  display: block;
+  padding: 8px;
+  border: 1px dashed var(--studio-border);
+  cursor: pointer;
+  border-radius: 8px;
+}
+.visual-photo img {
+  width: 100%;
+  height: 66px;
+  object-fit: contain;
+}
+.visual-photo span {
+  font-size: 12px;
+  display: block;
+}

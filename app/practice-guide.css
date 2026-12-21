@@ -1,0 +1,422 @@
+/* Keep the lesson separate from the scrollable canvas, even at high zoom. */
+.nb-studio[data-practice] {
+  top: var(--lesson-height, 80px);
+}
+.nb-studio .practice-strip {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 32px);
+  color: var(--studio-ink);
+  font: 400 14px/1.45 var(--studio-face);
+  padding: 13px clamp(14px, 2vw, 28px);
+  background: linear-gradient(100deg, var(--studio-accent-tint), var(--studio-accent-tint) 70%);
+  border-bottom: 1px solid var(--studio-accent-border);
+}
+.nb-studio .practice-strip .practice-index {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+  padding: 9px 12px;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-accent-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px #102d5508;
+  color: var(--studio-accent-hover);
+  font-weight: 600;
+}
+.practice-index > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.practice-index > span b {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--studio-muted);
+}
+.practice-index > .practice-progress {
+  gap: 4px;
+}
+.practice-progress i {
+  height: 4px;
+  border-radius: 6px;
+  background: var(--studio-canvas);
+  flex: 1;
+}
+.practice-progress i[data-state='done'] {
+  background: var(--studio-accent);
+}
+.practice-progress i[data-state='active'] {
+  background: var(--studio-focus);
+}
+.practice-copy {
+  min-width: 0;
+  flex: 1;
+}
+.practice-copy strong {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font: 650 16px/1.3 var(--studio-face);
+  letter-spacing: -0.35px;
+}
+.practice-copy p,
+.practice-menu p {
+  margin: 3px 0 0;
+  color: var(--studio-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.nb-studio .practice-strip .practice-exit {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--studio-muted);
+  white-space: nowrap;
+}
+.nb-studio .practice-strip[data-task='finished'] .practice-exit,
+.nb-studio .practice-menu .practice-action {
+  background: var(--studio-fill);
+  color: var(--studio-on-fill);
+}
+.nb-studio .practice-strip .practice-index:hover:not(:disabled),
+.nb-studio .practice-strip .practice-exit:hover {
+  background: var(--studio-accent-soft);
+  color: var(--studio-accent-hover);
+}
+.nb-studio .practice-menu {
+  max-height: calc(100dvh - 26px);
+  margin: auto;
+  padding: 20px;
+  box-sizing: border-box;
+  width: min(390px, calc(100% - 26px));
+  border-radius: 17px;
+  background: var(--studio-surface);
+  color: var(--studio-ink);
+  border: 1px solid var(--studio-border);
+  box-shadow: 0 12px 50px #102d5524;
+}
+.nb-studio .practice-menu::backdrop {
+  background: #102d5559;
+}
+.practice-menu-title,
+.practice-menu-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.practice-menu h2 {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+  margin: 0;
+  font-weight: 650;
+}
+.nb-studio .practice-menu-title button {
+  padding: 7px;
+}
+.practice-menu ol {
+  padding: 0;
+  list-style: none;
+  margin: 16px 0 0;
+}
+.practice-menu li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.practice-menu li[aria-current] {
+  background: var(--studio-accent-tint);
+  color: var(--studio-accent-hover);
+  font-weight: 600;
+}
+.practice-menu li span {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  width: 24px;
+  height: 24px;
+  background: var(--studio-inset);
+  border-radius: 50%;
+}
+.practice-menu li[aria-current] span {
+  background: var(--studio-fill);
+  color: var(--studio-on-fill);
+}
+.practice-menu li span:has(svg) {
+  background: var(--studio-teal-soft);
+  color: var(--studio-teal);
+}
+.nb-studio .practice-menu li button {
+  margin-left: auto;
+  padding: 3px 7px;
+  font-size: 12px;
+  min-height: 26px;
+  color: var(--studio-accent);
+}
+.practice-menu-actions {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--studio-border);
+}
+.nb-studio .practice-menu-actions button {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.nb-studio .practice-menu .practice-action:hover:not(:disabled) {
+  background: var(--studio-fill-hover);
+}
+.nb-studio:has(.practice-strip[data-guide='edit'])
+  .nb-switch
+  [aria-label='Edit'],
+.nb-studio:has(.practice-strip[data-guide='style'])
+  .quick-bar
+  [aria-label='Italic'],
+.nb-studio:has(.practice-strip[data-guide='panel']) [aria-label='Toggle panel'],
+.nb-studio:has(.practice-strip[data-guide='insert'])
+  .unified-rail
+  .studio-insert-button,
+.nb-studio:has(.practice-strip[data-guide='note'])
+  .nb-switch
+  [aria-label='Annotate'],
+.nb-studio:has(.practice-strip[data-guide='compose'][data-filled='true'])
+  .nb-compose
+  .nb-primary,
+.nb-studio:has(.practice-strip[data-guide='preview'])
+  .nb-switch
+  [aria-label='Preview'],
+.nb-studio:has(.practice-strip[data-guide='phone']) .nb-bar .nb-size {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .nb-studio .practice-strip {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px 8px;
+    padding: 8px 12px 10px;
+  }
+  .nb-studio .practice-strip .practice-index {
+    flex-direction: row;
+    align-items: center;
+    justify-self: start;
+    padding: 2px 0;
+    min-height: 28px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 13px;
+  }
+  .practice-progress {
+    width: 72px;
+  }
+  .nb-studio .practice-strip .practice-exit {
+    grid-area: 1/2;
+    padding: 4px;
+    min-height: 28px;
+    font-size: 12px;
+  }
+  .practice-copy {
+    grid-column: 1/-1;
+  }
+  .practice-copy strong {
+    font-size: 15px;
+  }
+  .practice-copy p {
+    font-size: 12px;
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+  .nb-studio[data-practice][data-panel='true'] {
+    grid-template-rows: minmax(52px, auto) minmax(0, 1fr) min(390px, 46%);
+  }
+}
+@media (max-width: 380px) {
+  .practice-index > .practice-progress {
+    display: none;
+  }
+}
+@media (max-height: 520px) {
+  .nb-studio .practice-strip {
+    display: flex;
+    gap: 9px;
+    padding: 6px 10px;
+  }
+  .nb-studio .practice-strip .practice-index {
+    padding: 5px;
+    font-size: 12px;
+    min-height: 28px;
+  }
+  .practice-index > span:first-child svg,
+  .practice-index > .practice-progress,
+  .practice-exit span {
+    display: none;
+  }
+  .practice-copy strong {
+    font-size: 13px;
+  }
+  .practice-copy p {
+    font-size: 12px;
+    line-height: 1.32;
+  }
+}
+.nb-studio:has(.practice-strip:is([data-guide='create'], [data-guide='rename']))
+  .studio-tool-tabs
+  [aria-label='Pages'],
+.nb-studio:has(.practice-strip[data-guide='rename'])
+  .studio-menu-label:first-child,
+.nb-studio:has(
+    .practice-strip:is([data-guide='describe'], [data-guide='place'])
+  )
+  .unified-rail
+  .library-open,
+.nb-studio:has(.practice-strip[data-guide='effect'])
+  .scene-presets
+  button:first-child,
+.nb-studio:has(.practice-strip[data-guide='trigger'])
+  .playback-options
+  button:first-child,
+.nb-studio:has(.practice-strip[data-guide='timing'])
+  [aria-label='Duration in seconds'],
+.nb-studio:has(.practice-strip:is([data-guide='link'], [data-guide='connect']))
+  .nb-private,
+.nb-studio:has(
+    .practice-strip:is([data-guide='destination'], [data-guide='review'])
+  )
+  .wiki-trigger {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 2px;
+}
+dialog.practice-simulation {
+  --ai-accent: var(--studio-accent);
+  --ai-muted: var(--studio-muted);
+  --ink: var(--studio-ink);
+  --muted: var(--studio-muted);
+  position: fixed;
+  box-sizing: border-box;
+  margin: auto;
+  width: min(460px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: clamp(16px, 4vw, 26px);
+  border-radius: 18px;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  color: var(--studio-ink);
+  font: 400 14px/1.5 var(--studio-face);
+  box-shadow: 0 14px 60px #102d5532;
+  overflow: auto;
+}
+.practice-simulation::backdrop {
+  background: #102d5566;
+}
+.practice-simulation h2 {
+  font: 680 22px/1.3 var(--studio-face);
+  letter-spacing: -0.6px;
+  margin: 9px 24px 8px 0;
+}
+.practice-simulation p {
+  margin: 8px 0 18px;
+  color: var(--studio-muted);
+}
+.practice-simulation > small {
+  color: var(--studio-accent-hover);
+  font-size: 12px;
+  font-weight: 600;
+}
+.practice-simulation button:not([role='switch']),
+.practice-simulation strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: 600 13px/1.5 var(--studio-face);
+  color: var(--studio-accent-hover);
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  padding: 6px;
+  cursor: pointer;
+}
+.practice-simulation .simulation-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+.practice-simulation button:not([role='switch']):hover {
+  background: var(--studio-accent-soft);
+}
+.practice-simulation button.simulation-primary {
+  width: 100%;
+  color: var(--studio-on-fill);
+  background: var(--studio-fill);
+  padding: 11px;
+  margin-top: 20px;
+}
+.practice-simulation button.simulation-primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.practice-simulation button.simulation-primary:hover {
+  background: var(--studio-fill-hover);
+}
+.practice-simulation strong {
+  background: var(--studio-teal-soft);
+  color: var(--studio-teal);
+  padding: 14px;
+  justify-content: flex-start;
+  cursor: auto;
+}
+.practice-simulation .mcp-details {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+.practice-simulation input:not([type='radio']) {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--studio-border);
+  border-radius: 9px;
+  font: 400 14px/1.45 var(--studio-face);
+  background: var(--studio-surface);
+  color: var(--studio-ink);
+}
+.practice-simulation .wiki-review {
+  margin: 18px 0 10px;
+}
+.practice-simulation .wiki-destination[data-direct='true'] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.practice-simulation .wiki-destination label:first-child {
+  grid-column: 1/-1;
+}
+.practice-simulation .ai-connect-segments span {
+  font-size: 13px;
+  padding-inline: 4px;
+}
+.simulation-example {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  background: var(--studio-accent-tint);
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.simulation-example code {
+  user-select: all;
+  flex: 1;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.practice-simulation > label:not(.wiki-review) {
+  display: grid;
+  gap: 6px;
+}

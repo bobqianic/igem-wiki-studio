@@ -1,0 +1,11 @@
+{
+  "year": "YYYY",
+  "teamSlug": "your-team",
+  "repository": "https://gitlab.igem.org/YYYY/your-team",
+  "source": "publication/content.json",
+  "mediaMap": "publication/media-map.json",
+  "review": "publication/review.json",
+  "attributionUrl": "",
+  "requiredPages": [],
+  "fontCss": ""
+}

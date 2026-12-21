@@ -1,0 +1,512 @@
+/* Studio controls. Scope rules to the editing surfaces and their portals.
+   Never style template buttons, resize handles or inputs inside the artboard. */
+:is(
+  .template-library,
+  .nb-studio,
+  .studio,
+  .studio-dialog,
+  .ds,
+  .nb-dialog,
+  .studio-context-menu,
+  .studio-colour-popover,
+  .studio-font-menu,
+  .studio-rotation-popover,
+  .studio-insert-popover,
+  .template-change-dialog,
+  .library-project-menu
+) {
+  color-scheme: light;
+  font-family: var(--studio-face);
+  & :is(button, input, textarea, summary):not(:where(.studio-artboard *)) {
+    box-sizing: border-box;
+  }
+  & :is(button, summary):not(:where(.studio-artboard *)) {
+    font-family: var(--studio-face);
+    letter-spacing: normal;
+    -webkit-tap-highlight-color: transparent;
+  }
+  & :is(button, summary):focus-visible:not(:where(.studio-artboard *)) {
+    outline: 2px solid var(--studio-focus);
+    outline-offset: 2px;
+  }
+  & button:disabled:not(:where(.studio-artboard *)) {
+    cursor: default;
+  }
+  &
+    :is(input[type='range'], input[type='radio'], input[type='checkbox']):not(
+      :where(.studio-artboard *)
+    ) {
+    accent-color: var(--studio-accent);
+  }
+}
+
+/* A text field, a list trigger and a colour value share the same border,
+   padding and type. Width and grid placement belong to the containing form. */
+:is(
+    .studio,
+    .ds,
+    .nb-studio,
+    .studio-dialog,
+    .studio .studio-field,
+    .index-editor .index-appearance,
+    .studio-colour-popover,
+    .studio-rotation-popover,
+    .template-change-dialog,
+    .studio-insert-popover
+  )
+  :is(
+    input:not(
+      [type='hidden'],
+      [type='range'],
+      [type='checkbox'],
+      [type='radio'],
+      [type='color'],
+      [type='file'],
+      [type='button'],
+      [type='submit']
+    ),
+    textarea,
+    button.studio-hex-trigger,
+    button.studio-choice,
+    button.studio-dock-font
+  ):not(
+    :where(
+      .studio-artboard *,
+      .studio-layer-search *,
+      .studio-page-search *,
+      .studio-picker *,
+      .quick-bar *,
+      .studio-dock-controls *,
+      .studio-canvas-toolbar *,
+      .studio-text-editor-source,
+      .nb-frame *,
+      .ds-code,
+      .studio-equation-source
+    )
+  ) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  color: var(--studio-ink);
+  border-radius: var(--studio-radius);
+  padding: 8px 10px;
+  font: 400 13px/18px var(--studio-face);
+  box-shadow: none;
+  &:not(textarea) {
+    min-height: var(--studio-height);
+  }
+  &:is(.ds-swatch input, .studio-hex-trigger) {
+    padding-block: 6px;
+  }
+  &:enabled:hover {
+    background: var(--studio-surface);
+    border-color: var(--studio-border-strong);
+  }
+  &:is(:focus, [data-popup-open], [aria-expanded='true']) {
+    background: var(--studio-surface);
+    border-color: var(--studio-focus);
+    box-shadow: var(--studio-ring);
+    outline: none;
+  }
+  &:disabled {
+    background: var(--studio-inset);
+    color: var(--studio-muted);
+    -webkit-text-fill-color: var(--studio-muted);
+    opacity: 1;
+    cursor: default;
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--studio-danger);
+  }
+}
+
+/* Labeled selectors share one button and one portaled menu. */
+:is(.studio, .ds, .nb-studio, .studio-dialog, .template-change-dialog)
+  button.studio-choice:not(.quick-font) {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  text-align: left;
+  & > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & > svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    color: var(--studio-muted);
+  }
+  &[data-popup-open] > svg {
+    transform: rotate(180deg);
+    color: var(--studio-accent);
+  }
+  &:disabled {
+    cursor: default;
+  }
+}
+:is(
+    .studio-field,
+    .identity-field,
+    .identity-input,
+    .studio-projects,
+    .ds-group,
+    .ds-connect,
+    .index-split,
+    .nb-dialog,
+    .library-replacement
+  )
+  .studio-choice {
+  width: 100%;
+}
+.ds .ds-inline .studio-choice {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.index-editor .index-split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.index-editor .index-appearance .index-options > label,
+.index-editor .index-appearance .index-options > .index-paint {
+  min-height: 44px;
+}
+.index-editor .index-options .studio-choice {
+  flex: 0 0 53%;
+}
+.index-editor .index-appearance :is(.index-split, .index-options) label,
+.ds .identity .identity-field,
+.studio .studio-field > span:first-child {
+  font: 500 12px/1.45 var(--studio-face);
+  color: var(--studio-ink);
+}
+.studio .studio-field > span.studio-help {
+  color: var(--studio-muted);
+}
+:is(.ds, .index-editor, .studio, .nb-studio, .studio-dialog)
+  :is(input, textarea)::placeholder {
+  color: var(--studio-muted);
+  -webkit-text-fill-color: var(--studio-muted);
+  opacity: 1;
+}
+:is(.ds, .studio, .nb-studio)
+  input[type='file']:not(:where([hidden], .ds-file *, .studio-artboard *)) {
+  width: 100%;
+  max-width: 100%;
+  background: var(--studio-surface);
+  padding: 4px;
+  font: 400 12px/1.4 var(--studio-face);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--studio-radius);
+  color: var(--studio-muted);
+  &::file-selector-button {
+    border: 0;
+    border-radius: 5px;
+    padding: 6px 9px;
+    background: var(--studio-inset);
+    color: var(--studio-accent-hover);
+    font: 500 12px/1.4 var(--studio-face);
+    margin-right: 8px;
+    cursor: pointer;
+  }
+}
+
+/* Toolbar fields use the same finish but retain compact geometry. */
+.studio
+  :is(
+    .studio-page-search,
+    .studio-layer-search label,
+    .studio-layer-search button.layer-filter
+  ),
+.studio .studio-dock-controls > button.studio-dock-font,
+.studio
+  .studio-selection-dock
+  .studio-dock-controls
+  :is(input[type='number'], button.studio-choice),
+.studio .studio-canvas-toolbar input:not([type='range']),
+.nb-frame .quick-bar :is(input, button.quick-font),
+.nb-frame .quick-geometry label {
+  background-color: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--studio-radius);
+  color: var(--studio-ink);
+}
+.studio .studio-selection-dock .studio-dock-controls button.studio-choice {
+  min-height: 30px;
+  padding: 5px 7px;
+  font-size: 12px;
+}
+.studio .studio-pages .studio-page-search input,
+.studio .studio-layer-search label input,
+.nb-frame .quick-bar .quick-geometry input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+:is(
+  .studio .studio-layer-search label,
+  .studio .studio-page-search,
+  .nb-frame .quick-geometry label
+):focus-within,
+.nb-frame
+  .quick-bar
+  :is(input, button.quick-font):is(:focus-visible, [data-popup-open]),
+.studio
+  .studio-selection-dock
+  .studio-dock-controls
+  :is(input, button):is(:focus-visible, [data-popup-open]),
+.studio .studio-canvas-toolbar input:focus-visible {
+  border-color: var(--studio-focus);
+  box-shadow: var(--studio-ring);
+  outline: none;
+}
+:is(.studio .ds, .studio-loading-controls)
+  :is(textarea.ds-code, .studio-equation-source, textarea[spellcheck='false']) {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+/* Primary, secondary and destructive actions retain distinct emphasis.
+   Icon tools, tabs and disclosure rows keep their compact hit areas. */
+:is(.studio, .ds, .nb-studio, .studio-dialog, .template-change-dialog)
+  :is(
+    .studio-actions,
+    .studio-dialog-actions,
+    .template-change-controls,
+    .template-change-rollback,
+    .nb-actions,
+    .studio-header-controls,
+    .unified-actions,
+    .index-actions,
+    .ds-quick,
+    .ds-inline,
+    .ds-review,
+    .ds-connect,
+    .studio-html-actions,
+    .studio-projects,
+    .layer-shortcuts
+  )
+  > button:not(
+    :where(
+      .studio-primary,
+      .ds-primary,
+      .nb-primary,
+      .nb-danger,
+      .ds-danger,
+      .studio-danger,
+      .studio-choice,
+      .identity-reset,
+      .studio-setting-switch,
+      .studio-unsaved-discard,
+      .studio-unsaved-save,
+      [role='switch'],
+      [aria-pressed='true']
+    )
+  ) {
+  font: 500 12px/1.4 var(--studio-face);
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  color: var(--studio-ink);
+  min-height: var(--studio-height);
+  border-radius: var(--studio-radius);
+  &:enabled:hover {
+    background: var(--studio-accent-soft);
+    border-color: var(--studio-accent-border);
+    color: var(--studio-accent-hover);
+  }
+}
+:is(.nb-studio, .ds, .studio, .studio-dialog, .template-library)
+  :is(a, button):is(
+    .studio-primary,
+    .ds-primary,
+    .nb-primary,
+    .studio-unsaved-save
+  ) {
+  color: var(--studio-on-fill);
+  background: var(--studio-fill);
+  border: 1px solid var(--studio-fill);
+  border-radius: var(--studio-radius);
+  font-weight: 600;
+  &:is(a, :enabled):hover {
+    border-color: var(--studio-fill-hover);
+    background: var(--studio-fill-hover);
+    color: var(--studio-on-fill);
+  }
+}
+:is(.studio, .ds, .nb-studio, .studio-dialog)
+  button:is(
+    .ds-danger,
+    .studio-danger,
+    .nb-danger,
+    .studio-unsaved-discard,
+    .studio-page-delete
+  ),
+.ds .footer-link-row button:last-child:enabled:hover {
+  color: var(--studio-danger);
+  &:enabled:hover {
+    background: var(--studio-danger-soft);
+    color: var(--studio-danger);
+  }
+}
+:is(.studio, .ds .identity, .index-editor, .studio-dialog)
+  button:is(
+    .footer-add,
+    .identity-upload,
+    .studio-new-page,
+    .studio-menu-add,
+    .index-add,
+    .studio-add-section
+  ),
+.nb-studio .nb-panel .nb-general {
+  min-height: var(--studio-height);
+  border-radius: var(--studio-radius);
+  background: var(--studio-surface);
+  color: var(--studio-accent-hover);
+  border: 1px solid var(--studio-accent-border);
+  font-size: 12px;
+  font-weight: 550;
+  &:enabled:hover {
+    background: var(--studio-accent-soft);
+    border-color: var(--studio-focus);
+  }
+}
+
+/* Common scope, preset, alignment and row treatments. */
+:is(.ds .identity-scope, .index-editor .index-scope, .nb-studio .nb-switch) {
+  padding: 3px;
+  gap: 3px;
+  border: 1px solid var(--studio-border);
+  border-radius: 11px;
+  background: var(--studio-inset);
+  & > button {
+    border-radius: var(--studio-radius);
+    color: var(--studio-muted);
+    border: 1px solid transparent;
+    min-height: 32px;
+    font-weight: 500;
+  }
+  & > button[aria-pressed='true'] {
+    color: var(--studio-accent-hover);
+    background: var(--studio-surface);
+    border-color: var(--studio-border);
+    font-weight: 600;
+    box-shadow: 0 1px 3px #102d550d;
+  }
+}
+.ds .identity-scope > button,
+.index-editor .index-scope > button {
+  font-size: 12px;
+  flex: 1 1 0;
+}
+:is(
+    .ds .footer-layout-options,
+    .index-editor .index-presets,
+    .ds .footer-alignment,
+    .ds .ds-segments
+  )
+  button {
+  border-radius: var(--studio-radius);
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  color: var(--studio-muted);
+  &:enabled:hover {
+    color: var(--studio-accent);
+    background: var(--studio-inset);
+  }
+  &[aria-pressed='true'] {
+    color: var(--studio-accent-hover);
+    background: var(--studio-accent-soft);
+    border-color: var(--studio-focus);
+    box-shadow: inset 0 0 0 0.5px var(--studio-focus);
+  }
+}
+:is(.ds .identity .identity-action, .index-editor .index-settings li) {
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  border-radius: 10px;
+  margin-block: 6px;
+  &:is([data-expanded], [data-open='true']) {
+    border-color: var(--studio-accent-border);
+    background: var(--studio-accent-tint);
+  }
+}
+.index-editor .index-row,
+.ds .footer-link-row {
+  gap: 2px;
+  padding-inline: 5px;
+  & button:enabled:hover {
+    background: var(--studio-accent-soft);
+    color: var(--studio-accent-hover);
+  }
+}
+.index-editor .index-row button:first-child,
+.ds .footer-link-row button.footer-edit {
+  font-size: 13px;
+  font-weight: 500;
+}
+.index-editor .index-row button:first-child {
+  min-height: 28px;
+  padding: 4px;
+}
+.ds .identity .header-settings .identity-heading:first-child {
+  margin-top: 14px;
+}
+.ds .ds-scroll .ds-group > summary,
+.index-editor .index-options > summary,
+.studio .studio-page-fold > summary {
+  text-align: left;
+  color: var(--studio-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ds .identity .identity-row .studio-hex-trigger,
+.index-editor .index-appearance .studio-hex-trigger {
+  justify-content: flex-start;
+  font-variant-numeric: tabular-nums;
+  gap: 8px;
+}
+:is(
+  .studio-context-menu,
+  .studio-font-menu,
+  .studio-insert-popover,
+  .studio-colour-popover,
+  .studio-rotation-popover,
+  .library-project-menu,
+  .studio-picker,
+  .nb-frame .canvas-order
+) {
+  border-radius: 12px;
+  background-color: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  box-shadow: var(--studio-shadow);
+  font: 400 13px/18px var(--studio-face);
+  color: var(--studio-ink);
+}
+:is(.studio-font-menu, .studio-context-menu, .library-project-menu)
+  :is(
+    [data-slot='combobox-item'],
+    [data-slot='context-menu-item'],
+    [data-slot='context-menu-sub-trigger'],
+    [data-slot='dropdown-menu-item']
+  ) {
+  border-radius: var(--studio-radius);
+  min-height: 35px;
+  font-size: 13px;
+  padding: 8px 10px;
+  &:is([data-highlighted], [aria-selected='true']) {
+    background: var(--studio-accent-soft);
+    color: var(--studio-accent-hover);
+  }
+}
+@media (forced-colors: active) {
+  button.studio-choice:focus-visible,
+  .studio-picker-option[data-highlighted] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

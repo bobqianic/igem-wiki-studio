@@ -1,0 +1,32 @@
+name: Build and check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: bash scripts/test-linux-install.sh
+      - run: sudo apt-get update && sudo apt-get install -y nginx
+      - run: bash scripts/test-production-proxy.sh
+      - run: npm ci
+      - run: npm ci --prefix upload-helper --no-audit --no-fund
+      - run: npm run build
+      - run: npm test
+      - run: node upload-helper/node_modules/playwright/cli.js install --with-deps chromium
+      - run: node scripts/test-mcp-parity.mjs
+      - run: node scripts/test-luca-library.mjs
+      - run: node scripts/test-studio-appearance.mjs
+      - run: tar -czf igem-wiki-studio-linux.tar.gz -C selfhost-dist .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: server-build
+          path: igem-wiki-studio-linux.tar.gz
+          retention-days: 7

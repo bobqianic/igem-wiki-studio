@@ -1,0 +1,550 @@
+button.mr-open.mr-open,
+.nb-studio .nb-bar button.mr-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  min-height: 34px;
+  border-radius: 9px;
+  background: var(--studio-fill);
+  border: 1px solid transparent;
+  color: var(--studio-on-fill);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nb-studio .nb-bar button.mr-trigger {
+  color: var(--studio-accent-hover);
+  background: var(--studio-accent-tint);
+  white-space: nowrap;
+}
+.nb-studio .nb-bar .mr-trigger b {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  background: var(--studio-fill);
+  color: var(--studio-on-fill);
+  border-radius: 10px;
+  font-size: 12px;
+}
+button.mr-open.mr-open:hover {
+  background: var(--studio-fill-hover);
+  color: var(--studio-on-fill);
+}
+dialog.mr-dialog.mr-dialog {
+  --mr-accent: var(--studio-accent-hover);
+  --mr-ink: var(--studio-ink);
+  --mr-muted: var(--studio-muted);
+  --mr-line: var(--studio-border);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(800px, calc(100vw - 36px));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100dvh - 44px);
+  border: 1px solid var(--studio-border);
+  padding: 0;
+  border-radius: 20px;
+  background: var(--studio-surface);
+  color: var(--mr-ink);
+  box-shadow:
+    0 24px 90px #11182738,
+    0 4px 18px #102d5516;
+  font:
+    400 15px/1.5 Inter,
+    'Segoe UI',
+    sans-serif;
+  text-align: left;
+  overflow: hidden;
+  letter-spacing: normal;
+  isolation: isolate;
+  color-scheme: light;
+}
+dialog.mr-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.mr-dialog::backdrop {
+  background: rgb(21 23 42 / 35%);
+  backdrop-filter: blur(3px);
+}
+dialog.mr-dialog *,
+dialog.mr-dialog {
+  box-sizing: border-box;
+}
+dialog.mr-dialog.mr-dialog :is(h2, strong, p, small) {
+  font-family: inherit;
+  letter-spacing: normal;
+  line-height: 1.45;
+  color: inherit;
+  margin: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+dialog.mr-dialog.mr-dialog h2 {
+  font-weight: 680;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+  line-height: 1.3;
+}
+dialog.mr-dialog.mr-dialog strong {
+  font-size: 14px;
+  font-weight: 620;
+}
+dialog.mr-dialog.mr-dialog
+  :is(
+    .mr-title,
+    .mr-toolbar,
+    .mr-bottom,
+    .mr-nav,
+    .mr-option-title,
+    .mr-row,
+    .mr-custom-head,
+    .mr-bottom > div
+  ) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+dialog.mr-dialog.mr-dialog button {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  width: auto;
+  height: auto;
+  padding: 7px 14px;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  color: var(--studio-ink);
+  border-radius: 9px;
+  font:
+    600 14px/1.4 Inter,
+    'Segoe UI',
+    sans-serif;
+  cursor: pointer;
+  box-shadow: none;
+  white-space: nowrap;
+}
+dialog.mr-dialog.mr-dialog button:hover:not(:disabled) {
+  color: var(--studio-accent-hover);
+  background: var(--studio-accent-tint);
+  border-color: var(--studio-accent-border);
+}
+dialog.mr-dialog.mr-dialog button.mr-icon {
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  color: var(--mr-muted);
+  border-color: transparent;
+  background: transparent;
+}
+dialog.mr-dialog.mr-dialog button.mr-action {
+  background: var(--studio-fill);
+  color: var(--studio-on-fill);
+  border-color: transparent;
+  padding: 9px 17px;
+}
+dialog.mr-dialog.mr-dialog button.mr-action:hover:not(:disabled) {
+  background: var(--studio-fill-hover);
+  color: var(--studio-on-fill);
+}
+dialog.mr-dialog.mr-dialog button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+dialog.mr-dialog.mr-dialog :is(button, textarea):focus-visible {
+  outline: 2px solid var(--studio-focus);
+  outline-offset: 2px;
+}
+dialog.mr-dialog.mr-dialog .mr-title {
+  padding: 23px 26px 19px;
+  gap: 14px;
+}
+dialog.mr-dialog .mr-emblem {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--studio-accent);
+  background: var(--studio-accent-tint);
+  border-radius: 13px;
+  flex-shrink: 0;
+}
+dialog.mr-dialog .mr-emblem svg {
+  width: 23px;
+  height: 23px;
+}
+dialog.mr-dialog .mr-identity {
+  min-width: 0;
+  flex: 1;
+}
+dialog.mr-dialog .mr-location {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mr-muted);
+  overflow-wrap: anywhere;
+}
+dialog.mr-dialog .mr-toolbar {
+  padding: 9px 26px 9px 18px;
+  border-block: 1px solid var(--mr-line);
+  background: var(--studio-inset);
+}
+dialog.mr-dialog.mr-dialog .mr-nav {
+  gap: 3px;
+}
+dialog.mr-dialog .mr-track {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-inline: auto;
+  max-width: 40%;
+  flex: 1;
+}
+dialog.mr-dialog.mr-dialog .mr-track button {
+  padding: 0;
+  background: transparent;
+  min-height: 26px;
+  flex: 1 1 24px;
+  border: 0;
+}
+dialog.mr-dialog .mr-track button:before {
+  content: '';
+  height: 5px;
+  width: 100%;
+  border-radius: 6px;
+  background: var(--studio-border);
+}
+dialog.mr-dialog .mr-track button[data-done='true']:before {
+  background: #21967d;
+}
+dialog.mr-dialog .mr-track button[aria-current]:before {
+  background: var(--studio-accent);
+}
+dialog.mr-dialog .mr-progress {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mr-muted);
+  min-width: 103px;
+  justify-content: flex-end;
+}
+dialog.mr-dialog .mr-progress[data-done='true'] {
+  color: var(--studio-teal);
+}
+dialog.mr-dialog .mr-body {
+  padding: 21px 26px 24px;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog.mr-dialog .mr-original {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0 0 18px;
+  color: var(--mr-muted);
+}
+dialog.mr-dialog.mr-dialog .mr-original strong {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+dialog.mr-dialog .mr-excerpt,
+dialog.mr-dialog .mr-change pre {
+  color: var(--studio-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    400 16px/1.65 Inter,
+    'Segoe UI',
+    sans-serif;
+  tab-size: 2;
+  max-height: 185px;
+  overflow: auto;
+  min-width: 0;
+  user-select: text;
+  letter-spacing: 0;
+}
+dialog.mr-dialog .mr-original .mr-excerpt {
+  color: var(--studio-muted);
+  font-size: 15px;
+}
+dialog.mr-dialog [data-code='true'] :is(.mr-excerpt, textarea),
+dialog.mr-dialog .mr-change pre[data-code='true'] {
+  font:
+    14px/1.65 'Cascadia Mono',
+    Consolas,
+    monospace;
+}
+dialog.mr-dialog.mr-dialog .mr-excerpt mark {
+  background: var(--studio-canvas);
+  color: var(--studio-ink);
+  font: inherit;
+  font-weight: 650;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  white-space: pre-wrap;
+  padding: 1px 2px;
+}
+dialog.mr-dialog.mr-dialog .mr-excerpt mark[data-empty='true'] {
+  font-size: 13px;
+  padding: 2px 6px;
+  font-style: italic;
+}
+dialog.mr-dialog .mr-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+dialog.mr-dialog .mr-option {
+  --tone: var(--studio-accent-hover);
+  --tint: var(--studio-accent-tint);
+  --edge: var(--studio-accent-border);
+  --paint: var(--studio-accent-soft);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: var(--tint);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 16px 17px 20px;
+}
+dialog.mr-dialog .mr-option[data-side='theirs'] {
+  --tone: var(--studio-teal);
+  --tint: var(--studio-teal-soft);
+  --edge: #c4e5d8;
+  --paint: var(--studio-teal-soft);
+}
+dialog.mr-dialog .mr-option[data-active='true'] {
+  border-color: var(--tone);
+  box-shadow: inset 0 0 0 1px var(--tone);
+}
+dialog.mr-dialog.mr-dialog .mr-option strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--tone);
+}
+dialog.mr-dialog.mr-dialog .mr-option button {
+  font-size: 13px;
+  padding: 6px 10px;
+  min-height: 32px;
+  border-color: var(--edge);
+  color: var(--tone);
+  border-radius: 8px;
+}
+dialog.mr-dialog.mr-dialog .mr-option button:is(:hover, [aria-pressed='true']) {
+  color: var(--studio-surface);
+  background: var(--tone);
+  border-color: var(--tone);
+}
+dialog.mr-dialog.mr-dialog .mr-option mark {
+  color: var(--tone);
+  background: var(--paint);
+}
+dialog.mr-dialog .mr-custom {
+  margin-top: 20px;
+  border-top: 1px solid var(--mr-line);
+  padding-top: 14px;
+}
+dialog.mr-dialog.mr-dialog .mr-custom-head button {
+  border-color: transparent;
+  min-height: 33px;
+  color: var(--mr-accent);
+  font-size: 13px;
+  padding: 6px 9px;
+}
+dialog.mr-dialog.mr-dialog .mr-custom-head button[aria-pressed='true'] {
+  background: var(--studio-accent-tint);
+}
+dialog.mr-dialog.mr-dialog .mr-input {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  color: var(--mr-muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+dialog.mr-dialog.mr-dialog textarea {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+  height: auto;
+  min-height: 40px;
+  max-height: 180px;
+  resize: vertical;
+  background: var(--studio-surface);
+  color: var(--mr-ink);
+  border: 1px solid var(--studio-border);
+  border-radius: 9px;
+  padding: 9px 12px;
+  margin: 0;
+  font:
+    400 15px/1.45 Inter,
+    'Segoe UI',
+    sans-serif;
+}
+dialog.mr-dialog .mr-result {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--studio-focus);
+  background: var(--studio-accent-tint);
+  border-radius: 0 9px 9px 0;
+}
+dialog.mr-dialog.mr-dialog .mr-result mark {
+  background: var(--studio-accent-soft);
+  color: var(--studio-accent-hover);
+}
+dialog.mr-dialog .mr-bottom {
+  padding: 16px 26px;
+  border-top: 1px solid var(--mr-line);
+}
+dialog.mr-dialog .mr-error,
+dialog.mr-dialog .mr-notice {
+  padding: 10px 24px;
+  background: var(--studio-amber-soft);
+  color: var(--studio-amber);
+  overflow: auto;
+}
+dialog.mr-dialog.mr-dialog .mr-notice {
+  color: var(--studio-teal);
+  background: var(--studio-teal-soft);
+  border-radius: 10px;
+}
+dialog.mr-queue > .mr-title {
+  border-bottom: 1px solid var(--mr-line);
+}
+dialog.mr-dialog.mr-dialog .mr-row {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--mr-line);
+  gap: 13px;
+}
+dialog.mr-dialog .mr-row:last-child {
+  border: 0;
+}
+dialog.mr-dialog .mr-row > div {
+  flex: 1;
+  min-width: 0;
+}
+dialog.mr-dialog .mr-row > svg {
+  color: var(--mr-accent);
+  flex-shrink: 0;
+}
+dialog.mr-dialog.mr-dialog .mr-row small {
+  display: block;
+  color: var(--mr-muted);
+  font-size: 13px;
+  margin-top: 3px;
+}
+dialog.mr-dialog.mr-dialog button.mr-danger {
+  color: var(--studio-danger);
+}
+dialog.mr-dialog .mr-change + .mr-change {
+  margin-top: 18px;
+}
+dialog.mr-dialog .mr-change .mr-pair {
+  margin-top: 9px;
+}
+dialog.mr-dialog .mr-change pre {
+  margin: 0;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+}
+dialog.mr-dialog .mr-swatch {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.16em;
+  margin-right: 8px;
+  border-radius: 4px;
+  border: 1px solid #102d5533;
+}
+@media (max-width: 1220px) {
+  .nb-studio .nb-bar .mr-trigger span {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  dialog.mr-dialog.mr-dialog {
+    width: calc(100vw - 20px);
+    border-radius: 15px;
+    max-height: calc(100dvh - 24px);
+  }
+  dialog.mr-dialog.mr-dialog :is(.mr-title, .mr-body, .mr-toolbar, .mr-bottom) {
+    padding: 13px 15px;
+  }
+  dialog.mr-dialog.mr-dialog h2 {
+    font-size: 19px;
+  }
+  dialog.mr-dialog .mr-emblem,
+  dialog.mr-dialog .mr-track {
+    display: none;
+  }
+  dialog.mr-dialog .mr-pair {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  dialog.mr-dialog .mr-option {
+    padding: 12px;
+    gap: 9px;
+  }
+  dialog.mr-dialog .mr-excerpt {
+    max-height: 132px;
+    font-size: 15px;
+  }
+  dialog.mr-dialog.mr-dialog
+    :is(.mr-custom-head, .mr-bottom, .mr-row, .mr-bottom > div) {
+    flex-wrap: wrap;
+  }
+  dialog.mr-dialog.mr-dialog .mr-input {
+    display: block;
+  }
+  dialog.mr-dialog.mr-dialog textarea {
+    margin-top: 6px;
+  }
+  dialog.mr-dialog .mr-location {
+    font-size: 12px;
+  }
+  dialog.mr-dialog .mr-original {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  dialog.mr-dialog .mr-row > div {
+    min-width: 115px;
+  }
+  dialog.mr-dialog.mr-dialog .mr-nav strong {
+    font-size: 13px;
+  }
+}
+
+/* Keep both versions and the decision buttons reachable in short windows. */
+@media (max-height: 480px) {
+  dialog.mr-dialog[open] {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  dialog.mr-dialog[open] > * {
+    flex-shrink: 0;
+  }
+  dialog.mr-dialog.mr-dialog :is(.mr-title, .mr-body, .mr-toolbar, .mr-bottom) {
+    padding: 10px 14px;
+  }
+  dialog.mr-dialog.mr-dialog .mr-body {
+    flex: none;
+  }
+}

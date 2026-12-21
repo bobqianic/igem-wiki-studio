@@ -1,0 +1,112 @@
+.timing-curve {
+  min-width: 0;
+  color: var(--studio-ink);
+}
+.timing-curve .timing-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  margin: 0 0 11px;
+}
+.timing-curve .timing-title span {
+  font-size: 12px;
+  color: var(--studio-muted);
+  font-variant-numeric: tabular-nums;
+}
+.timing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+:is(.nb-studio, .nb-frame .motion-workbench) .timing-curve .timing-grid button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 5px 3px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+:is(.nb-studio, .nb-frame .motion-workbench)
+  .timing-curve
+  .timing-grid
+  button:is([aria-pressed='true'], :hover) {
+  color: var(--studio-accent-hover);
+  border-color: var(--studio-accent-border);
+  background: var(--studio-accent-tint);
+}
+.timing-grid svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.timing-curve svg path {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6px;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.timing-curve .timing-chart {
+  height: 122px;
+  margin: 18px 9px 12px;
+  position: relative;
+  background:
+    linear-gradient(to right, var(--studio-border) 1px, transparent 1px) left top/25% 100%,
+    linear-gradient(to bottom, var(--studio-border) 1px, transparent 1px) left top/100% 25%,
+    var(--studio-accent-tint);
+  border-bottom: 1px solid var(--studio-border);
+  border-right: 1px solid var(--studio-border);
+  color: var(--studio-accent);
+}
+.timing-chart > svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+}
+.timing-curve .timing-chart path {
+  stroke-width: 2.4px;
+}
+.timing-curve .timing-chart .timing-arms {
+  stroke-dasharray: 4 3;
+  color: var(--studio-accent);
+  stroke-width: 1.2px;
+}
+:is(.nb-studio, .nb-frame .motion-workbench)
+  .timing-curve
+  .timing-chart
+  button {
+  position: absolute;
+  border-radius: 50%;
+  height: 14px;
+  min-height: 14px;
+  width: 14px;
+  min-width: 14px;
+  transform: translate(-50%, 50%);
+  border: 2px solid var(--studio-accent);
+  background: var(--studio-surface);
+  padding: 0;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 1px 3px #102d5535;
+}
+.timing-chart button:before {
+  position: absolute;
+  content: '';
+  inset: -6px;
+}
+@container inspector (max-width:335px) {
+  .timing-curve .timing-grid button {
+    flex-direction: column;
+  }
+}

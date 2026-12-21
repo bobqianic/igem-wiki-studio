@@ -1,0 +1,335 @@
+.font-library {
+  width: min(640px, 95vw);
+  max-height: min(740px, 92dvh);
+  padding: 0;
+  border: 1px solid var(--studio-border);
+  border-radius: 18px;
+  color: var(--studio-ink);
+  box-shadow: 0 24px 78px #102d5535;
+  background: var(--studio-surface);
+  margin: auto;
+  font:
+    14px/1.45 'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+.font-library[open] {
+  display: flex;
+  flex-direction: column;
+}
+.font-library::backdrop {
+  background: #102d555e;
+}
+.font-library :is(p, h2) {
+  margin: 0;
+}
+.font-library :is(button, input) {
+  font: inherit;
+  color: inherit;
+  background: var(--studio-surface);
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+.font-library button,
+.manage-fonts {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.font-library button {
+  font-weight: 550;
+  font-size: 13px;
+  padding: 8px;
+  color: var(--studio-muted);
+  flex-shrink: 0;
+}
+.font-library button:is(:hover, [aria-pressed='true']),
+.manage-fonts:hover {
+  color: var(--studio-accent);
+  background: var(--studio-accent-tint);
+}
+.font-library button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.font-library button.font-primary {
+  background: var(--studio-fill);
+  color: var(--studio-on-fill);
+  padding: 9px 14px;
+}
+.font-library .font-primary:hover {
+  background: var(--studio-fill-hover);
+}
+.font-library-head,
+.font-library-tools,
+.font-filters,
+.font-row,
+.font-library form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+}
+.font-library-head {
+  justify-content: space-between;
+  padding-block: 22px 18px;
+}
+.font-library h2 {
+  font-size: 21px;
+  font-weight: 670;
+  letter-spacing: -0.04em;
+}
+.font-library :is(p, small) {
+  color: var(--studio-muted);
+  font-size: 13px;
+}
+.font-library-tools label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--studio-border);
+  border-radius: 9px;
+  color: var(--studio-muted);
+  padding: 0 10px;
+  flex: 1;
+  min-width: 0;
+}
+.font-library input {
+  width: 100%;
+  height: 38px;
+  min-width: 0;
+  color: var(--studio-ink);
+  padding: 5px;
+}
+.font-library-tools input:focus {
+  outline: 0;
+}
+.font-library-tools label:focus-within {
+  border-color: var(--studio-accent);
+  box-shadow: 0 0 0 3px var(--studio-accent-tint);
+}
+.font-filters {
+  gap: 4px;
+  overflow-x: auto;
+  flex: none;
+  padding-block: 14px;
+}
+.font-library .font-filters button {
+  padding: 6px 11px;
+}
+.font-library form {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  background: var(--studio-accent-tint);
+  margin: 12px 24px 0;
+  padding: 12px;
+  border-radius: 12px;
+}
+.font-library form label {
+  flex: 1;
+  font-size: 13px;
+}
+.font-library form input {
+  border-color: var(--studio-border);
+  margin-top: 4px;
+  padding-inline: 10px;
+}
+.font-library [role='alert'] {
+  padding: 10px 24px;
+  color: var(--studio-danger);
+}
+.font-list {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 90px;
+  border-top: 1px solid var(--studio-canvas);
+}
+.font-row {
+  min-height: 72px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--studio-canvas);
+  gap: 4px;
+}
+.font-row > div {
+  min-width: 0;
+  flex: 1;
+}
+.font-row > span {
+  font-size: 21px;
+  width: 30%;
+  color: var(--studio-ink);
+}
+.font-row strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.font-row small {
+  font-size: 12px;
+}
+.font-row button {
+  width: 34px;
+  height: 34px;
+}
+.font-library .font-empty {
+  padding: 26px;
+  text-align: center;
+}
+.font-library .font-library-note {
+  padding: 14px 24px;
+  border-top: 1px solid var(--studio-canvas);
+  font-size: 12px;
+}
+.ds-group .manage-fonts {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--studio-canvas);
+  border-radius: 9px;
+  background: var(--studio-surface);
+  color: var(--studio-accent);
+}
+@media (max-width: 540px) {
+  .font-row > span {
+    display: none;
+  }
+  .font-library-head,
+  .font-library-tools,
+  .font-filters,
+  .font-row {
+    padding-inline: 14px;
+  }
+}
+
+.font-library .font-source {
+  display: flex;
+  padding: 4px;
+  gap: 4px;
+  margin: 0 24px 16px;
+  background: var(--studio-inset);
+  border: 1px solid var(--studio-canvas);
+  border-radius: 11px;
+}
+.font-library .font-source button {
+  flex: 1;
+  background: transparent;
+  font-weight: 600;
+}
+.font-library .font-source button[aria-pressed='true'] {
+  color: var(--studio-accent);
+  background: var(--studio-surface);
+  box-shadow: 0 1px 4px #102d5519;
+}
+.font-library .font-source button:hover {
+  color: var(--studio-accent);
+}
+.font-library .google-fonts {
+  height: min(460px, 55vh);
+}
+.google-fonts .font-row strong {
+  font:
+    600 15px/1.45 'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+.font-library .google-fonts .font-row :is(.google-added, .google-add) {
+  width: 85px;
+  font:
+    550 13px/1.25 'Segoe UI',
+    system-ui,
+    sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--studio-teal);
+}
+.font-library .google-fonts .font-row .google-add {
+  color: var(--studio-accent);
+  border: 1px solid var(--studio-accent-soft);
+}
+.google-fonts .font-row > span:not(.google-added) {
+  font-size: 24px;
+  width: 36%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.font-library .google-fonts > button {
+  display: flex;
+  margin: 10px auto;
+}
+.font-library .font-filters button {
+  padding-inline: 9px;
+}
+@media (max-width: 540px) {
+  .font-library .font-source {
+    margin-inline: 14px;
+  }
+  .font-library .font-source button {
+    padding-inline: 4px;
+  }
+  .google-fonts .font-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px;
+  }
+  .google-fonts .font-row > span:not(.google-added) {
+    display: block;
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    font-size: 21px;
+  }
+  .google-fonts .font-row :is(.google-add, .google-added) {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+@media (max-height: 480px) {
+  .font-library .font-library-head {
+    padding-block: 10px;
+  }
+  .font-library .font-source {
+    margin-bottom: 8px;
+  }
+  .font-library .font-filters {
+    padding-block: 6px;
+  }
+  .font-library .font-list {
+    min-height: 0;
+    flex: 1 0 110px;
+  }
+}
+@media (max-width: 540px) {
+  .font-library .font-source {
+    margin-inline: 12px;
+  }
+  .font-library .font-source button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  .font-library-tools label {
+    min-width: 0;
+  }
+}
+@media (max-width: 540px) {
+  .font-library .font-filters {
+    flex-wrap: wrap;
+    padding-block: 8px;
+  }
+  .font-library .font-filters button {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .font-library-tools .font-primary {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .font-library-tools .font-primary svg {
+    display: none;
+  }
+}

@@ -1,0 +1,32 @@
+name: Studio browser regression suite
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+permissions:
+  contents: read
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm ci --prefix upload-helper --no-audit --no-fund
+      - run: node upload-helper/node_modules/playwright/cli.js install --with-deps chromium
+      - run: npm run build
+      - run: mkdir -p work
+      - run: node scripts/test-draft-browser.mjs
+      - run: node scripts/test-team-browser.mjs
+      - run: node scripts/test-workspace-ui-browser.mjs
+      - run: node scripts/test-portable-export.mjs
+      - run: node scripts/test-accessibility-browser.mjs
+      - run: node scripts/test-sidebar-style-browser.mjs
+      - run: node scripts/test-word-format-browser.mjs
+      - run: node scripts/test-image-edit-browser.mjs
+      - run: node scripts/test-frame-media-browser.mjs
+      - run: node scripts/test-mcp-parity.mjs

@@ -1,0 +1,21 @@
+# Builds from reviewed source on every push to main. Never commit igem-build/.
+deploy-wiki:
+  image: node:24.16.0-bookworm-slim
+  stage: deploy
+  variables:
+    FF_USE_FASTZIP: "true"
+    ARTIFACT_COMPRESSION_LEVEL: "slowest"
+    TRANSFER_METER_FREQUENCY: "2s"
+    # Lower this to tighten the budget. The build also enforces a strict 5 MiB check.
+    IGEM_ARTIFACT_BUDGET_BYTES: "4800000"
+  script:
+    - npm ci --include=dev --no-audit --no-fund
+    - node scripts/build-igem.mjs
+  pages:
+    publish: igem-build/public
+  artifacts:
+    paths:
+      - igem-build/public
+      - igem-build/publication-report.json
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
