@@ -2,7 +2,7 @@
 
 The installer supports Ubuntu 22.04+, Debian 12+ and CentOS Stream 9 or 10 with systemd, on x86-64 or ARM64. Use a dedicated server or review the Nginx configuration for conflicts first. Keep administrative access open while checking the installation.
 
-[Watch the HTTPS and Cloudflare Access setup video (4:45)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@bf13cd937baaae206c986a68755eb485734f173a/docs/https-cloudflare.mp4) or follow the [timestamped transcript with commands](docs/https-cloudflare.md).
+[Watch the HTTPS and Cloudflare Access setup video (4:45)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@750293c1023ec1429d1045a35757354bb22e39d3/docs/https-cloudflare.mp4) or follow the [timestamped transcript with commands](docs/https-cloudflare.md).
 
 ## Before you install
 
