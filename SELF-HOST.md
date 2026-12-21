@@ -2,13 +2,13 @@
 
 The installer supports Ubuntu 22.04+, Debian 12+ and CentOS Stream 9 or 10 with systemd, on x86-64 or ARM64. Use a dedicated server or review the Nginx configuration for conflicts first. Keep administrative access open while checking the installation.
 
-[Watch the HTTPS and Cloudflare Access setup video (3:52)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@c9360f480c4afd95cd333469e8371a353780ee5a/docs/https-cloudflare.mp4) or follow the [timestamped transcript with commands](docs/https-cloudflare.md).
+[Watch the HTTPS and Cloudflare Access setup video (4:45)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@799ef35e36f80ec3bdeb26b52a08e79b2bf24bf3/docs/https-cloudflare.mp4) or follow the [timestamped transcript with commands](docs/https-cloudflare.md).
 
 ## Before you install
 
 1. In Cloudflare DNS, point two hostnames at the server. Use a **proxied** record for the editor (for example `studio.yourdomain.org`) and a **DNS only** record for direct transfers (for example `media.yourdomain.org`). Only set AAAA records if the origin is reachable over IPv6.
 2. In Cloudflare Zero Trust, [add a self-hosted Access application](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/). Cover the entire editor hostname, including previews, static assets and APIs. Allow only the intended individual accounts through your identity provider. Avoid Bypass and Everyone policies. Record your team domain (`your-team-name.cloudflareaccess.com`) and the application's 64-character AUD tag. Studio verifies the [signed Access JWT](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/) at the origin. An email header alone cannot sign someone in.
-3. Set Cloudflare SSL/TLS to [Full (strict)](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/) and enable [Always Use HTTPS](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/). Bypass caching for the editor hostname. DNS validation works with the login policy in place.
+3. Check which other sites share the zone before changing SSL/TLS or redirect settings. Keep Access enabled during installation. Certbot uses DNS validation, so it can issue the certificate before anyone signs in.
 4. Create a Cloudflare API token with **Zone → DNS → Edit**, restricted to the zone or zones for these hostnames. Use a [scoped token for Certbot](https://certbot-dns-cloudflare.readthedocs.io/en/stable/). Keep the token on the server for renewal. Never put it in Git, chat, command arguments or a public web directory.
 5. Allow inbound TCP 443 at the provider and host firewall. Optionally allow 80 for redirects. Keep SSH reachable for administration and keep the Node port private. Studio needs outbound HTTPS for dependencies, certificates and Access signing keys. The installer leaves the firewall unchanged.
 
@@ -42,6 +42,10 @@ sudo bash install.sh
 For unattended installs, first place a completed [environment file](ops/prion.env.example) at `/etc/prion.env` and a single line `dns_cloudflare_api_token = YOUR_ZONE_TOKEN` in `/etc/letsencrypt/cloudflare.ini`. Make both root-owned with mode 600. Use `sudo bash install.sh admin@yourdomain.org`. Do not use sample values. For a read-only platform check, run `bash install.sh --plan centos 9` or substitute `debian 12` or `ubuntu 24.04`.
 
 ## Verify the installation
+
+Once the server has a valid certificate, select [Full (strict)](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/) under **SSL/TLS → Overview → Configure**. Under **Edge Certificates**, enable [Always Use HTTPS](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/) and check that opening the editor over HTTP redirects to HTTPS without looping.
+
+Under **Caching → Cache Rules**, create a rule with a custom filter matching **Hostname → equals → your editor hostname**. Select **Bypass cache** under **Cache eligibility** and deploy. The Access policy still controls who can sign in.
 
 ```bash
 sudo nginx -t
