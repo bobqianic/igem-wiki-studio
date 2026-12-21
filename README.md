@@ -4,13 +4,13 @@ Build a team website on a shared canvas. Start with a blank project or the edita
 
 ## Set up HTTPS and Cloudflare Zero Trust Access
 
-[![Watch the Cloudflare dashboard walkthrough in 4K (4 minutes, 45 seconds)](docs/https-cloudflare.png)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@750293c1023ec1429d1045a35757354bb22e39d3/docs/https-cloudflare.mp4)
+[![Watch the Cloudflare dashboard walkthrough in 4K (4 minutes, 45 seconds)](docs/https-cloudflare.png)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@fa5bdd112514d36afc6241fe68d9ce02e854d426/docs/https-cloudflare.mp4)
 
-[**Watch the video**](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@750293c1023ec1429d1045a35757354bb22e39d3/docs/https-cloudflare.mp4) · [Download MP4](https://github.com/bobqianic/igem-wiki-studio/raw/refs/heads/main/docs/https-cloudflare.mp4) · [Transcript and commands](docs/https-cloudflare.md) · [English captions](https://raw.githubusercontent.com/bobqianic/igem-wiki-studio/main/docs/https-cloudflare.vtt)
+[**Watch the video**](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@fa5bdd112514d36afc6241fe68d9ce02e854d426/docs/https-cloudflare.mp4) · [Download MP4](https://github.com/bobqianic/igem-wiki-studio/raw/refs/heads/main/docs/https-cloudflare.mp4) · [Transcript and commands](docs/https-cloudflare.md) · [English captions](https://raw.githubusercontent.com/bobqianic/igem-wiki-studio/main/docs/https-cloudflare.vtt)
 
-Follow along in the Cloudflare dashboard to set up DNS, restrict access to your team and verify HTTPS. The 4K tutorial uses a simulated Cloudflare dashboard with example values so you can see what to enter and how each setting changes.
+The DNS token chapter shows the real Cloudflare form, including the pencil icon that opens the zone selector. The installer chapter replays a first-run Bash session with sample values. Other Cloudflare screens are recreated and labeled in the video.
 
-Jump to [DNS (0:24)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@750293c1023ec1429d1045a35757354bb22e39d3/docs/https-cloudflare.mp4#t=24.4), [Zero Trust (0:56)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@750293c1023ec1429d1045a35757354bb22e39d3/docs/https-cloudflare.mp4#t=56.28), [team permissions (1:22)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@750293c1023ec1429d1045a35757354bb22e39d3/docs/https-cloudflare.mp4#t=81.76) or [HTTPS (3:10)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@750293c1023ec1429d1045a35757354bb22e39d3/docs/https-cloudflare.mp4#t=189.56).
+Jump to [DNS (0:24)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@fa5bdd112514d36afc6241fe68d9ce02e854d426/docs/https-cloudflare.mp4#t=24.4), [Zero Trust (0:56)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@fa5bdd112514d36afc6241fe68d9ce02e854d426/docs/https-cloudflare.mp4#t=56.28), [team permissions (1:22)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@fa5bdd112514d36afc6241fe68d9ce02e854d426/docs/https-cloudflare.mp4#t=81.76), [DNS token (2:16)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@fa5bdd112514d36afc6241fe68d9ce02e854d426/docs/https-cloudflare.mp4#t=136.44), [installer prompts (2:49)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@fa5bdd112514d36afc6241fe68d9ce02e854d426/docs/https-cloudflare.mp4#t=169.36) or [HTTPS (3:10)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@fa5bdd112514d36afc6241fe68d9ce02e854d426/docs/https-cloudflare.mp4#t=189.56).
 
 ## Run on Linux
 
@@ -22,7 +22,9 @@ cd igem-wiki-studio
 sudo bash install.sh
 ```
 
-The installer asks for your hostnames, Access application details, certificate email and a zone-scoped DNS token. It builds Studio as an unprivileged user and installs a private Node.js 24 runtime, Nginx, automatically renewed TLS certificates and systemd services. Open `https://<your-editor-host>/workspace` and sign in through Access.
+[See the six prompts and sample answers](docs/https-cloudflare.md#first-run-example). The DNS token stays invisible when you paste it. Press **Enter** once.
+
+The installer builds Studio as an unprivileged user and installs a private Node.js 24 runtime, Nginx, automatically renewed TLS certificates and systemd services. Open `https://<your-editor-host>/workspace` and sign in through Access.
 
 For a small server, use the prebuilt Linux artifact from a successful [GitHub Actions build](https://github.com/bobqianic/igem-wiki-studio/actions/workflows/build.yml). See [installation, verification and upgrades](SELF-HOST.md). Keep secrets, backups and user content outside Git.
 
