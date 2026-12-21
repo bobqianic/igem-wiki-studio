@@ -54,14 +54,41 @@ try {
   await pressed('Orange');
   await enter('#f90');
   assert.equal(await hex.inputValue(), '#FF9900');
-  await tab.setViewportSize({ width: 320, height: 540 });
-  await tab.locator('.studio-look').waitFor();
+  const panel = tab.locator('.studio-look');
+  const phone = { width: 320, height: 540 };
+  // Measure during resize, before a short CSS transition can hide an overflow
+  // while Playwright is waiting for the next browser round trip.
+  await panel.evaluate((el) => {
+    window.addEventListener(
+      'resize',
+      () => {
+        window.appearanceWidthAtResize = el.offsetWidth;
+      },
+      { once: true },
+    );
+  });
+  await tab.setViewportSize(phone);
+  await panel.waitFor();
+  const measurement = await tab.waitForFunction(
+    () => window.appearanceWidthAtResize,
+  );
+  const firstWidth = await measurement.jsonValue();
   assert.ok(
-    await tab
-      .locator('.studio-look')
-      .evaluate(
-        (e) => e.scrollWidth <= e.clientWidth && e.offsetWidth <= innerWidth,
-      ),
+    firstWidth <= phone.width,
+    `Appearance panel was ${firstWidth}px on resize to ${phone.width}px`,
+  );
+  const { width, content, visible } = await panel.evaluate((el) => ({
+    width: el.offsetWidth,
+    content: el.scrollWidth,
+    visible: el.clientWidth,
+  }));
+  assert.ok(
+    width <= phone.width,
+    `Panel width ${width}px exceeds ${phone.width}px`,
+  );
+  assert.ok(
+    content <= visible,
+    `Panel content ${content}px exceeds ${visible}px`,
   );
   await tab.setViewportSize(viewport);
   await tab.reload();
