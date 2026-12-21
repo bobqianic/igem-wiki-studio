@@ -2,6 +2,8 @@
 
 The installer supports Ubuntu 22.04+, Debian 12+ and CentOS Stream 9 or 10 with systemd, on x86-64 or ARM64. Use a dedicated server or review the Nginx configuration for conflicts first. Keep administrative access open while checking the installation.
 
+[Watch the HTTPS and Cloudflare Access setup video (3:52)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@c9360f480c4afd95cd333469e8371a353780ee5a/docs/https-cloudflare.mp4) or follow the [timestamped transcript with commands](docs/https-cloudflare.md).
+
 ## Before you install
 
 1. In Cloudflare DNS, point two hostnames at the server. Use a **proxied** record for the editor (for example `studio.yourdomain.org`) and a **DNS only** record for direct transfers (for example `media.yourdomain.org`). Only set AAAA records if the origin is reachable over IPv6.

@@ -2,6 +2,14 @@
 
 Build a team website on a shared canvas. Start with a blank project or the editable Luca template. Edit together, manage media, connect an AI client over MCP and export your wiki for iGEM GitLab Pages.
 
+## Set up HTTPS and Cloudflare Zero Trust Access
+
+[![Watch the 3-minute, 52-second setup video for iGEM Wiki Studio](docs/https-cloudflare.png)](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@c9360f480c4afd95cd333469e8371a353780ee5a/docs/https-cloudflare.mp4)
+
+[**Watch the video**](https://cdn.jsdelivr.net/gh/bobqianic/igem-wiki-studio@c9360f480c4afd95cd333469e8371a353780ee5a/docs/https-cloudflare.mp4) · [Download MP4](https://github.com/bobqianic/igem-wiki-studio/raw/refs/heads/main/docs/https-cloudflare.mp4) · [Transcript and commands](docs/https-cloudflare.md) · [English captions](https://raw.githubusercontent.com/bobqianic/igem-wiki-studio/main/docs/https-cloudflare.vtt)
+
+Follow the illustrated walkthrough to set up DNS, limit sign-in to your team, install Studio and test certificate renewal. Use your own domain and server IP in place of the examples.
+
 ## Run on Linux
 
 Use a systemd host running Ubuntu 22.04 or newer, Debian 12 or newer, or CentOS Stream 9 or 10 on x86-64 or ARM64. Production requires **HTTPS and Cloudflare Zero Trust Access**. Before running the installer, [configure two DNS records and the Access application](SELF-HOST.md#before-you-install).
